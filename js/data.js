@@ -20,7 +20,7 @@ const SITE = {
     github: "https://github.com/zax00000",
     itch: "",
     linkedin: "https://www.linkedin.com/in/mateusz-%C5%9Bwiderski-0977b5166/",
-    cv: "",
+    cv: "cv.pdf",
   },
 
   photo: "",
