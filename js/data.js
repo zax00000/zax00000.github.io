@@ -41,7 +41,7 @@ const SITE = {
 // skills
 const SKILLS = [
   { group: "Programming",     items: ["C#", "C++", "Unreal Blueprints"] },
-  { group: "Engines & Tools", items: ["Unity", "Unreal Engine 5", "DOTween", "Perforce", "Git"] },
+  { group: "Engines & Tools", items: ["Unity", "Unreal Engine 5", "DOTween", "Git", "Perforce", "Diversion"] },
   { group: "Enemy AI",        items: ["Behaviour trees", "NavMesh navigation", "Boss attack patterns", "Traps & environmental hazards"] },
   { group: "Multiplayer",     items: ["Steam sessions & friend invites", "Lobby & ready-up", "Replication & server events", "Voice chat (VOIP)", "Text chat"] },
 ];
@@ -56,7 +56,7 @@ const TIMELINE = {
     },
     {
       org: "Futuregames",
-      period: "2025 - 2026",
+      period: "Sep 2025 - present",
       title: "Game Programming",
       meta: "Unity | Unreal Engine 5 | Team projects",
       bullets: [
