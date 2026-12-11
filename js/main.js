@@ -140,7 +140,12 @@
       if (placeholder) placeholder.remove();
       if (opts.onLoad) opts.onLoad();
     });
-    img.addEventListener("error", () => img.remove());
+    // try once more on a slow connection
+    img.addEventListener("error", () => {
+      if (img.dataset.retried) { img.remove(); return; }
+      img.dataset.retried = "1";
+      setTimeout(() => { img.src = src + (src.includes("?") ? "&" : "?") + "retry=1"; }, 800);
+    });
     img.src = src;
     frag.appendChild(img);
     return frag;
@@ -266,7 +271,7 @@
     // count Unity and Unreal once, without versions
     const engines  = new Set();
     PROJECTS.forEach((p) => {
-      if (!p.engine) return;
+      if (!p.engine || !/unity|unreal/i.test(p.engine)) return;
       const family = p.engine.split(/[(/]/)[0].trim().replace(/\s+\d[\d.]*$/, "");
       engines.add(family.toLowerCase());
     });
@@ -274,7 +279,7 @@
     const stats = $("#stats");
     [
       [shipped,  shipped === 1 ? "Team project" : "Team projects"],
-      [personal, personal === 1 ? "Personal project" : "Personal projects"],
+      [personal, personal === 1 ? "Course project" : "Course projects"],
       [engines.size, engines.size === 1 ? "Engine" : "Engines"],
     ].forEach(([value, label]) => {
       if (!value) return;
@@ -296,11 +301,11 @@
     return row;
   }
 
-  function factGrid(project) {
+  function factGrid(project, course) {
     const bits = [
       ["Role", project.role],
       ["Engine", project.engine],
-      ["Team", project.team],
+      ["Team", course && project.team === "Solo" ? null : project.team],
       ["Duration", project.duration],
     ].filter(([, v]) => v);
 
@@ -314,8 +319,8 @@
     return wrap;
   }
 
-  function featuredCard(project) {
-    const card = el("button", "pcard reveal");
+  function featuredCard(project, course) {
+    const card = el("button", course ? "pcard pcard--course reveal" : "pcard reveal");
     card.type = "button";
     card.setAttribute("aria-label", "Open details for " + project.title);
     card.dataset.project = project.id;
@@ -328,7 +333,7 @@
     body.appendChild(metaRow(project));
     body.appendChild(el("h3", null, project.title));
     if (project.subtitle) body.appendChild(el("p", "pcard-subtitle", project.subtitle));
-    body.appendChild(factGrid(project));
+    body.appendChild(factGrid(project, course));
     if (project.tech) body.appendChild(tagList(project.tech));
 
     const cta = el("span", "pcard-cta");
@@ -340,21 +345,22 @@
     return card;
   }
 
-  function compactCard(project) {
-    const card = el("button", "mcard reveal");
+  function courseCard(project) {
+    const card = el("button", "ccard reveal");
     card.type = "button";
     card.setAttribute("aria-label", "Open details for " + project.title);
     card.dataset.project = project.id;
 
-    const mediaBox = el("div", "mcard-media");
+    const mediaBox = el("div", "ccard-media");
     mediaBox.appendChild(media(project.thumb, project.title + " screenshot", project.title, { seed: project.id }));
     card.appendChild(mediaBox);
 
-    const body = el("div", "mcard-body");
-    body.appendChild(metaRow(project));
+    const body = el("div", "ccard-body");
+    const context = (project.context || "").replace(/^Futuregames\s+—\s+/, "");
+    if (context) body.appendChild(el("span", "ccard-context", context));
     body.appendChild(el("h3", null, project.title));
-    if (project.summary) body.appendChild(el("p", "mcard-summary", project.summary));
-    if (project.tech) body.appendChild(tagList(project.tech));
+    if (project.subtitle) body.appendChild(el("p", "ccard-subtitle", project.subtitle));
+    if (project.engine) body.appendChild(el("span", "ccard-engine", project.engine));
     card.appendChild(body);
     return card;
   }
@@ -364,7 +370,70 @@
     const personal = $("#personalProjects");
 
     PROJECTS.filter((p) => p.featured).forEach((p) => featured.appendChild(featuredCard(p)));
-    PROJECTS.filter((p) => !p.featured).forEach((p) => personal.appendChild(compactCard(p)));
+
+    const course = PROJECTS.filter((p) => !p.featured);
+    const groups = (typeof COURSE_GROUPS !== "undefined" ? COURSE_GROUPS : []).slice();
+    const known = new Set(groups.map((g) => g.id));
+    if (course.some((p) => !known.has(p.group))) groups.push({ id: null, title: "Other" });
+
+    // only the selected group is visible
+    const tabs = el("div", "course-tabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Course project groups");
+    const panels = [];
+
+    groups.forEach((group) => {
+      const items = course.filter((p) => (group.id === null ? !known.has(p.group) : p.group === group.id));
+      if (!items.length) return;
+      const i = panels.length;
+
+      const tab = el("button", "course-tab");
+      tab.type = "button";
+      tab.id = "course-tab-" + i;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "course-panel-" + i);
+      tab.appendChild(el("span", null, group.title));
+      tab.appendChild(el("span", "course-tab-count", String(items.length)));
+      tabs.appendChild(tab);
+
+      const panel = el("div", "course-group");
+      panel.id = "course-panel-" + i;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      if (group.note) panel.appendChild(el("p", "course-group-note", group.note));
+      const list = el("div", "course-grid");
+      items.forEach((p) => list.appendChild(courseCard(p)));
+      panel.appendChild(list);
+      panels.push({ tab, panel });
+    });
+
+    if (panels.length) {
+      personal.appendChild(tabs);
+      panels.forEach(({ panel }) => personal.appendChild(panel));
+
+      const select = (index, focus) => {
+        panels.forEach(({ tab, panel }, j) => {
+          const on = j === index;
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          panel.hidden = !on;
+          // show the cards of the opened tab
+          if (on && focus !== undefined) panel.querySelectorAll(".reveal").forEach((c) => c.classList.add("is-visible"));
+        });
+        if (focus) panels[index].tab.focus();
+      };
+      panels.forEach(({ tab }, i) => {
+        tab.addEventListener("click", () => select(i, false));
+        tab.addEventListener("keydown", (e) => {
+          const n = panels.length;
+          const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          select(next, true);
+        });
+      });
+      select(0);
+    }
 
     // hide the section when it is empty
     if (!personal.children.length) {
@@ -470,6 +539,10 @@
   function buildModal(project) {
     modalBody.textContent = "";
 
+    // first screenshot is already on top, so the gallery starts from the second
+    const allShots = (project.shots || []).filter((s) => s && s.src);
+    const leadShot = !project.video && !project.featured && allShots.length ? allShots[0] : null;
+
     const hero = el("div", "modal-hero");
     if (project.video) {
       const frame = el("iframe");
@@ -478,11 +551,14 @@
       frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       frame.allowFullscreen = true;
       hero.appendChild(frame);
+    } else if (leadShot) {
+      hero.appendChild(media(leadShot.src, leadShot.caption || project.title, project.title, { eager: true, seed: project.id }));
     } else {
       const src = project.thumb || (project.shots && project.shots[0] && project.shots[0].src);
       hero.appendChild(media(src, project.title, project.title, { eager: true, seed: project.id }));
     }
     modalBody.appendChild(hero);
+    if (leadShot && leadShot.caption) modalBody.appendChild(el("p", "modal-hero-caption", leadShot.caption));
 
     const content = el("div", "modal-content");
     content.appendChild(metaRow(project));
@@ -549,7 +625,7 @@
       content.appendChild(block);
     }
 
-    const shots = (project.shots || []).filter((s) => s && s.src);
+    const shots = leadShot ? allShots.slice(1) : allShots;
     if (shots.length) {
       const block = el("div", "modal-block");
       block.appendChild(el("h3", null, "Screenshots"));
