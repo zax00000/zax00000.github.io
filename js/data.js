@@ -114,21 +114,21 @@ const PROJECTS = [
       "around the fights — the map, the party state carried between them, the tutorial " +
       "and the input and UI layer.",
     contributions: [
-      "Built the node-based run map: loading each encounter from data assets (how many " +
-        "enemies and heroes take part), items on the map and in the arena, hero stats on " +
-        "the map, and a first node that is always the tutorial.",
+      "Built the run map: each node sets up its own fight (how many enemies and heroes take " +
+        "part), with items on the map and in the arena, hero stats shown on the map, and a " +
+        "first node that is always the tutorial.",
       "Implemented stress and carried the party's state across the run: health, stress, " +
-        "status effects and chosen skills are saved between fights instead of resetting " +
-        "with each level.",
-      "Wrote the tutorial, which walks the player through attacking, " +
-        "parrying, skills and status effects step by step, with a basic and an advanced " +
-        "tutorial and an option to skip it.",
+        "status effects and chosen skills are saved between fights instead of resetting with " +
+        "each level.",
+      "Wrote the tutorial, which walks the player through attacking, parrying, skills and " +
+        "status effects step by step, with a basic and an advanced tutorial and an option to " +
+        "skip it.",
       "Between fights: a skill-selection panel driven by ability points, and potions " +
         "rewarded after a win that are dragged and dropped onto the hero who gets them.",
-      "Combat input: keyboard shortcuts with on-screen key prompts (CommonUI + Enhanced " +
-        "Input), full gamepad support, the parry on its own key and QTE multipliers.",
-      "Presentation: win and lose animations, main-menu camera views, settings and " +
-        "support for different screen resolutions.",
+      "Combat controls: keyboard shortcuts with key prompts on screen, full gamepad " +
+        "support, the parry on its own key, and multipliers for the quick-time events.",
+      "Presentation: win and lose animations, main-menu camera views, settings and support " +
+        "for different screen resolutions.",
     ],
     highlight: {
       title: "A party that survives the level change",
@@ -185,26 +185,26 @@ const PROJECTS = [
       "join each other, the lobby, proximity voice chat and text chat — plus the portal " +
       "system and the settings menu.",
     contributions: [
-      "Connected the game to Steam: an in-lobby friends list with avatars and online " +
-        "status sends session invites, so friends can join each other's game directly " +
-        "(Advanced Sessions).",
+      "Connected the game to Steam: a friends list in the lobby, with avatars and online " +
+        "status, sends invites so friends can join each other's game directly.",
       "Built the lobby the game boots into: each joining player gets a platform showing " +
-        "their character; the lobby tracks names and ready state, lets the host kick " +
-        "players and start the match once enough players are ready, then travels " +
-        "everyone into the level.",
-      "Replicated ready-up: player controllers send name and ready-state changes to the " +
-        "server, and the lobby UI rebuilds from the replicated player info.",
-      "Proximity voice chat: each player's voice is spatialized from their character and " +
-        "fades with distance, with a replicated radio mode that puts voices through a " +
-        "radio effect.",
-      "Text chat: messages are sent to the server, which relays them to every player " +
-        "through the game state's player list, into a chat box opened with Enter.",
+        "their character; the lobby tracks names and ready state, lets the host kick players " +
+        "and start the match once enough players are ready, then travels everyone into the " +
+        "level.",
+      "Ready-up that everyone sees: each player's name and ready state go through the " +
+        "server, and every lobby screen updates to match.",
+      "Proximity voice chat: you hear each player from where their character stands and " +
+        "quieter with distance, plus a radio mode that puts the voice through a radio effect " +
+        "for everyone.",
+      "Text chat, opened with Enter: a message goes to the server, which passes it on to " +
+        "every player.",
       "Host-only Start Match, Leave Party back to the start-up map, and the win screen.",
-      "A first-person portal system working in multiplayer: linked portals that teleport " +
-        "the player on crossing the portal plane, used for doors.",
+      "Portal doors that work in multiplayer: each door shows the room on the other side " +
+        "and moves the player there when they step through.",
       "The settings menu: rebindable keys and mouse sensitivity, a volume slider for each " +
-        "sound class (master, effects, music, ambience, voice chat), and video options such " +
-        "as pixelization, shadows, resolution, V-Sync and a frame cap — all kept in a save game.",
+        "sound channel (master, effects, music, ambience, voice chat), and video options such " +
+        "as pixelization, shadows, resolution, V-Sync and a frame cap — all saved between " +
+        "sessions.",
     ],
     highlight: {
       title: "Doors that look into another room",
@@ -261,14 +261,12 @@ const PROJECTS = [
       "10-person team with two programmers — I wrote the enemy AI, including its " +
       "behaviour-tree framework, and the environmental traps.",
     contributions: [
-      "Wrote a lightweight behaviour-tree framework — Selector and Sequence composites, " +
-        "with nodes sharing data such as the current target through the tree — and built " +
-        "every enemy on it from reusable condition and task nodes (detect, chase, patrol, " +
-        "attack): melee, charging and ranged enemies and two bosses. Enemies patrol " +
-        "waypoints until the player comes into range.",
-      "Adapted NavMesh movement to the side-scrolling 2.5D level: destinations are " +
-        "flattened onto the play axis, enemies only face left or right, and ranged enemies " +
-        "only fire when the player is at a similar height.",
+      "Wrote my own small behaviour-tree system and built every enemy on it — melee, " +
+        "charging and ranged enemies and two bosses — from reusable pieces such as detect, " +
+        "chase, patrol and attack. Enemies patrol until the player comes into range.",
+      "Made 3D pathfinding work in a side-scrolling level: enemies only move along the " +
+        "level's lane, only face left or right, and ranged enemies only shoot when the player " +
+        "is at about their height.",
       "Charging enemy: locks its facing, accelerates along the lane, stops after a set time " +
         "or distance, then recovers on a cooldown.",
       "Stone Boss: light attacks plus a ground pound whose shockwave expands outward and " +
@@ -281,8 +279,8 @@ const PROJECTS = [
       "Cave hazards for the stone and volcanic areas: stalagmites that burst up when the " +
         "player steps on a trigger, gravity wells and walls that shove the player away, and " +
         "lava pools that drift around and burn anything standing in them.",
-      "Enemies and traps deal damage through a shared IDamageable interface and spawn " +
-        "projectiles and effects from the team's object pool.",
+      "Enemies and traps all hurt the player in the same way, and take projectiles and " +
+        "effects from the team's shared pool instead of creating new ones.",
     ],
     highlight: {
       title: "A ranged boss you can't just stand next to",
@@ -334,19 +332,19 @@ const PROJECTS = [
       "first Unity team project, built in three weeks by a 12-person team where I was " +
       "the only programmer — my focus was the enemy AI, plus helping implement the UI and menus.",
     contributions: [
-      "Built all three enemy types — Fear, Stress and Slime — on Unity's NavMesh, each " +
-        "with its own movement, attack pattern and hit reactions.",
+      "Built all three enemy types — Fear, Stress and Slime — each with its own movement, " +
+        "attack pattern and reaction to being hit.",
       "Fear: an ambush that opens decoy portals around the player, then strikes with a " +
-        "scythe from the last one. A parry pulls Fear out into a melee fight; every cycle " +
-        "the player only dodges makes the next one faster, down to 0.6 s between portals.",
+        "scythe from the last one. A parry pulls Fear out into a melee fight; every cycle the " +
+        "player only dodges makes the next one faster, down to 0.6 s between portals.",
       "Stress: a single enemy that splits into a swarm of eight copies and releases them " +
         "together (see the technical highlight).",
       "Slime: grows while it chases the player and gets tougher at each size step, and " +
         "alternates punches with a grab that pins the player and drains health until the " +
         "Slime dies. Both attacks can be parried.",
-      "Shared enemy foundations: an AIManager that hands every enemy its target, " +
-        "animation-event hitboxes, a stun-and-knockback hit reaction with brief " +
-        "invulnerability, and event-driven responses to the player's death.",
+      "Shared enemy basics: one manager that tells every enemy who to chase, hitboxes timed " +
+        "to the attack animations, a stun and knockback with a moment of invulnerability when " +
+        "an enemy is hit, and enemies that react when the player dies.",
       "Helped implement the in-game UI and menus.",
     ],
     highlight: {
@@ -379,6 +377,47 @@ const PROJECTS = [
   },
 
   {
+    id: "island-shaper",
+    featured: false,
+    group: "specialization",
+    title: "Island Shaper",
+    subtitle: "A terrain editor in the style of old tycoon games: shape the land, build stations, and the railway finds its own way.",
+    context: "Futuregames — Specialization, week 7",
+    year: "2026",
+    duration: "1 week",
+    team: "Solo",
+    role: "Gameplay programmer",
+    engine: "Unreal Engine 5.8 (C++)",
+    summary:
+      "A tile world generated as a mesh in code. The player raises and lowers single corners " +
+      "or whole tiles one step at a time, and the slopes around follow. Every new station is " +
+      "joined to the one before it by a railway that finds its own way over the land, and a " +
+      "train runs back and forth on it.",
+    contributions: [
+      "Pressing the R key makes a new random 64 × 64 world: hills and valleys from layered " +
+        "Perlin noise, rounded to whole steps, with water in the lowest places.",
+      "The ground is built in code, flat-shaded like the old games, with a pixel-sharp " +
+        "grass texture, darker slopes and separate water.",
+      "Editing a corner or a whole tile with the mouse, marked with a ring under the " +
+        "cursor; neighbouring corners follow, so no slope is ever steeper than one step.",
+      "Railways that find their own way with A*: they run over flat tiles and even ramps, " +
+        "never go from one ramp straight onto another, and climbing costs more than staying " +
+        "on the flat.",
+      "Smooth curved tracks with rails, sleepers and station platforms, rebuilt after every " +
+        "change; a track with no way through disappears until there is one again.",
+      "Trains that drive to the end of their track, load for two seconds and come back, " +
+        "facing the way they go and keeping their place when the track changes.",
+    ],
+    tech: ["Unreal Engine 5", "C++", "Procedural mesh", "A* pathfinding", "Perlin noise", "Bézier curves"],
+    thumb: "assets/games/island-shaper/thumb.jpg",
+    shots: [
+      { src: "assets/games/island-shaper/01.jpg", caption: "Two hills raised with the tile tool and a peak with the corner tool; three stations joined by two railways, each with its own train." },
+      { src: "assets/games/island-shaper/02.jpg", caption: "Up close: the rails and sleepers follow a smooth curve over flat tiles and ramps, and the train runs back and forth between its two stations." },
+      { src: "assets/games/island-shaper/03.jpg", caption: "Pressing the R key makes a new random world from a new seed." },
+    ],
+    links: [],
+  },
+  {
     id: "crypt-hero",
     featured: false,
     group: "specialization",
@@ -392,20 +431,22 @@ const PROJECTS = [
     engine: "Unreal Engine 5.8 (C++)",
     summary:
       "A Sorcerer fights skeletons and brutes in a crypt, gains levels, spends stat points and " +
-      "equips the loot they drop. The game logic is in C++; the classes, skills, items and enemy " +
-      "numbers are data assets and Blueprints.",
+      "equips the loot they drop.",
     contributions: [
-      "A stats component with four primary stats and five derived ones (max life, max mana, " +
-        "damage, armor class, to-hit), calculated from formulas in the class data.",
-      "Modifiers (flat, percent-add and percent-multiply) that remember their source, so taking " +
-        "off an item or ending a buff removes exactly what it added; timed modifiers remove themselves.",
-      "Dirty flags and events: a stat is only recalculated after something changed, and the HUD " +
-        "listens to events instead of checking values every frame.",
-      "Two data-driven skills: Firebolt, a projectile that scales with Magic, and War Cry, a timed " +
-        "buff to damage and armor class, with mana costs, cooldowns and a reason when a skill can't be cast.",
-      "An 8 × 4 bag where items take several cells, equipment slots with stat requirements, a potion " +
-        "belt, and loot that goes straight into the bag.",
-      "Combat with a to-hit roll against armor class and a damage roll, and level-ups that give stat points.",
+      "Character stats: four main stats and five worked out from them (max life, max mana, " +
+        "damage, armor class, chance to hit), with the formulas set per class.",
+      "Bonuses from items and buffs, flat or percentage, that remember where they came " +
+        "from, so taking off an item or ending a buff removes exactly what it added; timed " +
+        "bonuses remove themselves.",
+      "Stats are only recalculated when something changes, and the HUD updates when it is " +
+        "told to instead of checking every frame.",
+      "Two skills — Firebolt, a projectile that gets stronger with Magic, and War Cry, a " +
+        "timed boost to damage and armor class — with mana costs, cooldowns and a message " +
+        "saying why a skill can't be cast.",
+      "An 8 × 4 bag where items take several cells, equipment slots with stat requirements, " +
+        "a potion belt, and loot that goes straight into the bag.",
+      "Combat with a to-hit roll against armor class and a damage roll, and level-ups that " +
+        "give stat points.",
     ],
     tech: ["Unreal Engine 5", "C++", "RPG systems", "Inventory", "Data assets", "UMG"],
     thumb: "assets/games/crypt-hero/thumb.jpg",
@@ -435,20 +476,19 @@ const PROJECTS = [
       "until one of them has no villages left or 100 turns have passed. Every turn each tribe " +
       "collects food and wood, then builds a village, farm, mill or barracks, trains a soldier or attacks.",
     contributions: [
-      "Utility AI for the long-term goal — expand, build an army or attack — scored from both tribes' " +
-        "situation and weighted by each tribe's personality, with a small bonus for the current goal " +
-        "so close scores don't flip every turn.",
-      "A GOAP planner that searches with A* — not across map tiles but across world states (food, " +
-        "wood, incomes, villages, buildings, soldiers, army lead). The cost of a plan is its number of " +
-        "turns, including the turns of income an action has to wait for, and the estimate is how much " +
-        "is still missing to the goal, so it finds the fastest plan and builds a farm or a mill first " +
-        "when that makes the plan faster.",
-      "Replanning when the goal changes, the plan is finished, or the next step can no longer be done " +
-        "or paid for — for example when the enemy has trained more soldiers.",
-      "An economy read each turn from what the tribe owns, terrain types as data assets, and new " +
-        "villages placed on the best-scoring free site, weighed by distance.",
-      "HUD panels with each tribe's resources, goal scores, current plan and why it last replanned, " +
-        "plus an event log.",
+      "Utility AI picks each tribe's long-term goal — expand, build an army or attack — " +
+        "from both tribes' situation and the tribe's personality, and sticks with its goal a " +
+        "little so it doesn't switch every turn when the scores are close.",
+      "A GOAP planner that uses A* to find the fastest way to the goal — not across the " +
+        "map, but through the states the tribe could be in (resources, buildings, soldiers). " +
+        "A plan costs the number of turns it takes, including waiting for income, so the AI " +
+        "builds a farm or a mill first when that gets it there sooner.",
+      "Replanning when the goal changes, the plan is finished, or the next step can no " +
+        "longer be done or paid for — for example when the enemy has trained more soldiers.",
+      "An economy based on what each tribe owns, and new villages placed on the best free " +
+        "spot nearby.",
+      "HUD panels with each tribe's resources, goal scores, current plan and why it last " +
+        "replanned, plus an event log.",
     ],
     tech: ["Unreal Engine 5", "C++", "GOAP", "Utility AI", "A*", "Game AI"],
     thumb: "assets/games/rival-tribes/thumb.jpg",
@@ -476,13 +516,14 @@ const PROJECTS = [
       "Mom, Dad, Emma and Leo get hungry, tired, bored and lonely, and each decides on their " +
       "own what to do next: eat, sleep, watch TV, play on the computer or talk to someone.",
     contributions: [
-      "Needs with their own decay per family member, shown live with each sim's action queue.",
-      "Smart objects that advertise their interactions and what each one gives; a sim is a " +
-        "smart object too, which is how talking works.",
-      "Utility AI: urgency is squared for hunger and energy and linear for fun and social, " +
-        "scores fall off with distance, and a minimum score keeps sims from doing pointless things.",
-      "An action queue (walk there, then interact) and reservations, so two sims never use " +
-        "the same object.",
+      "Needs that drop at a different speed for each family member, shown live together " +
+        "with what each sim is about to do.",
+      "Objects that tell the sims what they can do with them and what it gives them; sims " +
+        "do the same for each other, which is how talking works.",
+      "Utility AI: hunger and tiredness get urgent much faster than boredom or loneliness, " +
+        "nearer things score higher, and a sim would rather wait than do something pointless.",
+      "A queue of actions (walk there, then use it), and objects that get reserved, so two " +
+        "sims never use the same one.",
     ],
     tech: ["Unreal Engine 5", "C++", "Utility AI", "Smart objects", "Game AI"],
     thumb: "assets/games/family-sim/thumb.jpg",
@@ -508,21 +549,20 @@ const PROJECTS = [
     summary:
       "A small tactics game: Blue and Red take turns on a 10 × 10 board with walls, and in " +
       "its turn every unit can move once and attack once. You play Blue against a simple AI, " +
-      "or turn the AI off and play with two people on one computer. The rules are in C++; " +
-      "meshes, materials and unit stats are in Blueprints.",
+      "or turn the AI off and play with two people on one computer.",
     contributions: [
       "Breadth-first search for movement: the reachable area spreads out from the unit one " +
         "step at a time, so it goes around walls and other units.",
-      "A board built from tile actors placed in the level: each tile works out its grid " +
-        "position from where it stands, so the board can be reshaped in the editor, and a " +
-        "wall is simply a missing tile.",
+      "A board made of tiles placed by hand in the level: each tile works out its own place " +
+        "on the grid, so the board can be reshaped in the editor, and a wall is simply a " +
+        "missing tile.",
       "Tile colours show the options of the selected unit — green to move, red to attack — " +
         "and a right click only checks the colour of the tile under the mouse.",
-      "Three unit types (soldier, sniper, brawler) with health, move range, attack range and " +
-        "damage set in Blueprints; attacks go through Unreal's ApplyDamage and TakeDamage.",
-      "The AI plays Red's units one by one: each picks the closest enemy, takes the shortest " +
-        "move that puts it in range and attacks; if it can't reach this turn, it gets as close " +
-        "as it can.",
+      "Three unit types (soldier, sniper, brawler), each with its own health, move range, " +
+        "attack range and damage.",
+      "The AI plays Red's units one by one: each picks the closest enemy, takes the " +
+        "shortest move that puts it in range and attacks; if it can't reach this turn, it " +
+        "gets as close as it can.",
     ],
     tech: ["Unreal Engine 5", "C++", "Turn-based", "Game AI", "Pathfinding"],
     thumb: "assets/games/turn-based-game/thumb.jpg",
@@ -551,14 +591,13 @@ const PROJECTS = [
       "A top-down arena shooter: aim with the mouse, pick up a medkit or a shotgun, and kill " +
       "all 50 zombies before they kill you.",
     contributions: [
-      "Health and damage through Unreal's ApplyDamage and TakeDamage, shared by the hero and " +
-        "the zombies in one parent class.",
-      "Mouse aiming: a ray from the camera through the cursor, intersected with a plane at " +
-        "gun height so aiming stays accurate with a perspective camera.",
-      "Weapons as data: a struct with fire rate, bullets per shot and spread, so the pistol " +
-        "and the 7-pellet shotgun share one Shoot function.",
-      "Pickups that override one function each, slow and fast zombies, and a GameMode that " +
-        "spawns them faster and faster.",
+      "Health and damage shared by the hero and the zombies through one parent class.",
+      "Mouse aiming that hits exactly where the cursor points, measured at the height of " +
+        "the gun so the camera's perspective doesn't throw it off.",
+      "Weapons described by their numbers (fire rate, bullets per shot, spread), so the " +
+        "pistol and the 7-pellet shotgun use the same shooting code.",
+      "Medkit and shotgun pickups, slow and fast zombies, and zombies that spawn faster and " +
+        "faster.",
     ],
     tech: ["Unreal Engine 5", "C++", "Gameplay"],
     thumb: "assets/games/top-down-shooter/thumb.jpg",
@@ -583,14 +622,13 @@ const PROJECTS = [
     role: "Programmer",
     engine: "Unreal Engine 5.8 (C++)",
     summary:
-      "Aim, shoot the ball into the pegs and clear every orange one. A one-week physics task: " +
-      "the game logic is C++, and the bounce comes from Chaos and physical materials rather " +
-      "than hand-written movement.",
+      "Aim, shoot the ball into the pegs and clear every orange one. The bounce comes from " +
+      "Unreal's physics and physical materials rather than hand-written movement.",
     contributions: [
-      "The ball is a simulated body locked to one plane, with continuous collision so a fast " +
-        "ball cannot pass through thin bricks, and physics substepping at 1/120 s.",
-      "Peg hits from OnComponentHit, a moving bucket that pushes the ball as a kinematic body " +
-        "and gives a free ball, and an aim guide from PredictProjectilePath.",
+      "A physics ball kept on one plane, with extra collision checks so a fast ball can't " +
+        "slip through thin bricks.",
+      "Pegs that light up when they're hit, a moving bucket at the bottom that gives a free " +
+        "ball, and an aim guide that shows where the ball will go.",
       "Rules: 10 balls per level, random orange pegs each time, scoring, two levels, and a " +
         "ball resting on lit pegs is woken up and clears them.",
     ],
@@ -614,18 +652,18 @@ const PROJECTS = [
     role: "Gameplay & network programmer",
     engine: "Unreal Engine 5.8 (C++)",
     summary:
-      "A small online prop hunt. All gameplay and networking code is C++ on a listen server " +
-      "with server authority; the UI and the look of the characters are Blueprints that " +
-      "inherit from the C++ classes.",
+      "A small online prop hunt for 2–8 players: each round one random player becomes the " +
+      "hunter, the others hide by turning into objects in the level, and caught hiders wait " +
+      "in a cage. The server has the final say on everything that happens.",
     contributions: [
-      "Round system in the GameMode: lobby, ready check, a random hunter, a 20-second hide " +
-        "phase, a 3-minute hunt, the cage for caught hiders, win conditions and the next round.",
-      "Replicated state: round, timer and hiders left in the GameState; hunter, ready and " +
-        "caught flags in the PlayerState, which the HUD reads.",
-      "Disguise and catch as server RPCs: the server checks the catch with its own sphere " +
-        "trace, and the disguise (mesh and scale) is replicated to everyone.",
-      "Sessions in the GameInstance: create, find and join, a server browser, connect by IP, " +
-        "and Steam when it is running (LAN otherwise).",
+      "Rounds: lobby, ready check, a random hunter, 20 seconds to hide, a 3-minute hunt, a " +
+        "cage for caught hiders, win conditions and the next round.",
+      "Everyone sees the same round, timer and number of hiders left, and who is the " +
+        "hunter, who is ready and who has been caught.",
+      "Disguising and catching go through the server: it checks every catch itself, and " +
+        "everyone sees which object a hider has turned into.",
+      "Hosting and joining games: a server browser, connecting by IP, and Steam when it's " +
+        "running (local network otherwise).",
     ],
     tech: ["Unreal Engine 5", "C++", "Replication", "RPCs", "Online sessions", "Steam"],
     thumb: "assets/games/prop-hunt/thumb.jpg",
@@ -655,18 +693,16 @@ const PROJECTS = [
       "far the snow there is pressed down. A Blueprint stamps the player's feet into it every " +
       "frame, and the snow material reads it back to sink, colour and shade the ground.",
     contributions: [
-      "Footprints that stay: a texture can't be read and written in the same pass, so every " +
-        "frame the Blueprint draws the update into a second render target and copies it back. " +
-        "Prints stay in the snow and slowly fill back in over about 17 seconds.",
-      "World-space UVs: the material and the Blueprint compute the same texel from a world " +
-        "position, so prints land exactly under the feet. The player data reaches the " +
-        "material through a Material Parameter Collection.",
-      "Vertex displacement: World Position Offset sinks the mesh under each print, raises a " +
-        "small ridge around it, and adds drifts across the field, sized with the golden ratio " +
-        "so they do not repeat like tiles in the distance.",
-      "HDR sparkle that blooms on fresh snow only; trodden snow is darker, glossier and loses it.",
-      "Performance checked in Shader Complexity and Platform Stats (320 pixel and 215 vertex " +
-        "instructions, 5 texture samples), and 21 parameters in a material instance for artists.",
+      "Footprints that stay: every frame a Blueprint paints the new prints into a texture " +
+        "that remembers them, and they slowly fill back in over about 17 seconds.",
+      "Prints land exactly under the feet: the material and the Blueprint work out the same " +
+        "spot on the snow from the player's position in the world.",
+      "The snow surface itself sinks under each print, with a small ridge around it, and " +
+        "gentle drifts cover the field without an obvious repeating pattern.",
+      "Sparkle that glows on fresh snow only; trodden snow is darker and glossier and loses " +
+        "it.",
+      "Checked how expensive the shader is with Unreal's own tools, and exposed 21 settings " +
+        "so artists can change the look without touching the material.",
     ],
     tech: ["Unreal Engine 5", "Materials", "Render targets", "Vertex displacement", "HDR & Bloom", "Blueprints"],
     thumb: "assets/games/snow-shader/thumb.jpg",
@@ -696,19 +732,20 @@ const PROJECTS = [
       "under 300 MB and without memory leaks, using an octree and multithreading. My version " +
       "runs it at about 380 FPS and 124 MB in a 1600×900 window.",
     contributions: [
-      "Memory: every dot built its own sphere mesh and shader, and rebuilt them on each " +
-        "collision without freeing the old ones. Now one mesh and one shader serve all dots, " +
-        "and a dead dot reuses its slot instead of being erased and pushed back.",
-      "Rendering: one draw call per dot became a single instanced draw call for the whole scene.",
-      "Collisions: the original tested every pair twice — 1.6 billion checks at 40 000 dots. " +
-        "An octree broad phase now finds each nearby pair exactly once.",
-      "Threading: worker threads are created once and reused through a small ParallelFor. " +
-        "Movement is perfectly parallel (each thread owns its own slice of dots, no locks); " +
-        "finding pairs and building the render data are threaded too.",
-      "Collision response: dots are pushed apart by exactly their overlap, split by mass, and " +
-        "bounce with an elastic impulse along the contact normal — the original left them " +
+      "Memory: every dot used to build its own sphere and shader, and rebuilt them on every " +
+        "collision without freeing the old ones. Now all dots share one, and a dead dot's " +
+        "slot is reused.",
+      "Rendering: all dots are drawn in one go instead of one by one.",
+      "Collisions: the original checked every pair of dots twice — 1.6 billion checks at 40 " +
+        "000 dots. Now an octree finds only the pairs that are close, each of them once.",
+      "Threading: worker threads are made once and reused. Each thread moves its own share " +
+        "of dots without waiting on the others, and finding pairs and preparing the drawing " +
+        "run on threads too.",
+      "Bounces: colliding dots are pushed apart by exactly how much they overlap, the " +
+        "lighter one moving more, and bounce off each other — the original left them " +
         "overlapping, so they collided again every frame.",
-      "Profiling with Tracy: zones for each system and plots of the per-frame numbers.",
+      "Measured with the Tracy profiler: timings for each system and graphs of the numbers " +
+        "for every frame.",
     ],
     tech: ["C++", "OpenGL", "Octree", "Multithreading", "Instanced rendering", "Tracy"],
     thumb: "assets/games/dots-engine/thumb.jpg",
@@ -734,11 +771,11 @@ const PROJECTS = [
       "A small building toy in Blueprints: aim at the world, place a cube, knock one out, and " +
       "switch between red, green and blue cubes, with a HUD that counts what you have done.",
     contributions: [
-      "A pawn that line-traces from the camera and spawns a cube on the face it hits, or " +
-        "destroys the cube it hits, through Enhanced Input actions.",
-      "Cube types as an enum; each cube builds a dynamic material instance and colours itself " +
-        "from its type when it is spawned.",
-      "A HUD with the number of cubes created, destroyed and in the level, and the selected type.",
+      "Aim at a cube to place a new one on the side you're looking at, or knock out the one " +
+        "you're aiming at.",
+      "Several cube types, each colouring itself when it is placed.",
+      "A HUD with the number of cubes created, destroyed and in the level, and the selected " +
+        "type.",
     ],
     tech: ["Unreal Engine 5", "Blueprints", "Enhanced Input", "UMG"],
     thumb: "assets/games/mycraft/thumb.jpg",
@@ -836,12 +873,12 @@ const PROJECTS = [
       "game framework came with the course; my part was the data structures behind the " +
       "cards and the spells.",
     contributions: [
-      "The deck: draw and discard piles as Stacks, drawing from the top and reshuffling the " +
-        "discard pile back when the draw pile runs out.",
-      "Firewall: the affected tiles are collected in a Queue, growing north and south from " +
-        "the target, and set on fire one by one so the wall spreads across the board.",
-      "Burning tiles: a Dictionary from tile to time left, so every tile burns out on its " +
-        "own timer, and damage over time stored on each unit.",
+      "The deck: draw and discard piles as stacks — you draw from the top, and when the " +
+        "draw pile runs out the discard pile is shuffled back in.",
+      "Firewall: the tiles are lined up in a queue, growing north and south from the " +
+        "target, and catch fire one by one, so the wall spreads across the board.",
+      "Burning tiles: a dictionary keeps how long each tile has left to burn, so every tile " +
+        "burns out on its own, and units take damage over time.",
     ],
     tech: ["Unity", "C#", "Stack", "Queue", "Dictionary"],
     thumb: "assets/games/card-game/thumb.jpg",
@@ -870,14 +907,14 @@ const PROJECTS = [
       "write the decoder with the right data structure; the editor then shows whether the " +
       "message comes out right.",
     contributions: [
-      "Arrays: walking a path of directions through a 2D grid of numbers, using an enum as " +
-        "an index into a lookup table of moves.",
+      "Arrays: following a path of directions through a 2D grid of numbers.",
       "Lists, stacks and queues: an interleaved message split into a Stack and a Queue and " +
         "read back alternately.",
       "Binary search trees: each word goes into its own tree and is read back in pre-order, " +
         "reverse in-order, post-order or level order — traversals I wrote myself.",
       "Recursion: a function that keeps dividing a value by 4 until it drops below 128.",
-      "A dictionary built from pairs of letters, used to translate the message letter by letter.",
+      "A dictionary built from pairs of letters, used to translate the message letter by " +
+        "letter.",
     ],
     tech: ["C#", "Stack", "Queue", "Dictionary", "Binary search tree", "Recursion"],
     thumb: "assets/games/data-structures/thumb.jpg",
@@ -908,12 +945,12 @@ const PROJECTS = [
       "Game flow as a state machine in the GameManager — playing, paused, level-up and " +
         "death — with a pause menu, a game-over screen with restart, and a settings scene " +
         "(volume, fullscreen, V-Sync).",
-      "Experience bar and level display; three upgrades on level up: movement speed, " +
-        "damage and max health.",
+      "Experience bar and level display; three upgrades on level up: movement speed, damage " +
+        "and max health.",
       "Difficulty that rises every 30 seconds: enemies spawn faster and with more health.",
-      "An orbiting enemy type that circles the player while closing in, built by making the " +
-        "base enemy's update virtual.",
-      "High score saved to a JSON file, and sound effects for shooting, hits, deaths and level ups.",
+      "An enemy that circles the player while closing in, built on top of the basic enemy.",
+      "High score saved to a JSON file, and sound effects for shooting, hits, deaths and " +
+        "level ups.",
     ],
     tech: ["Unity", "C#", "State machine", "UI", "JSON save"],
     thumb: "assets/games/vampire-survivors-like/thumb.jpg",
@@ -930,7 +967,7 @@ const PROJECTS = [
 
 // groups of the course projects
 const COURSE_GROUPS = [
-  { id: "specialization", title: "Specialization",      note: "Six one-week solo projects in Unreal Engine 5 and C++." },
+  { id: "specialization", title: "Specialization",      note: "Seven one-week solo projects in Unreal Engine 5 and C++." },
   { id: "unreal",         title: "Unreal Engine & C++", note: "Solo course assignments in Unreal Engine 5 (C++ and Blueprints), plus a C++/OpenGL engine." },
   { id: "unity",          title: "Unity & C#",           note: "Solo course assignments in Unity 6 and C#." },
 ];
