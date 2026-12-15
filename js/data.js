@@ -161,7 +161,7 @@ const PROJECTS = [
     video: "https://www.youtube.com/embed/KmauFZWv4-4",
     links: [
       { label: "Play on itch.io", url: "https://futuregames.itch.io/prismofdarkness", kind: "itch" },
-      { label: "Code", url: "https://github.com/zax00000/GP4", kind: "github" },
+      { label: "Code", url: "https://github.com/zax00000/PrismOfDarkness", kind: "github" },
     ],
   },
 
@@ -240,7 +240,7 @@ const PROJECTS = [
       { src: "assets/games/exorcism-of-elizabeth/07.jpg", caption: "The settings menu I made, opened from the pause menu: rebindable keys and mouse sensitivity, volume for each sound channel including voice chat, and video options." },
     ],
     video: "",
-    links: [{ label: "Code", url: "https://github.com/zax00000/GP3", kind: "github" }],
+    links: [{ label: "Code", url: "https://github.com/zax00000/ExorcismOfElizabeth", kind: "github" }],
   },
 
   {
