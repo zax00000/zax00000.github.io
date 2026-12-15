@@ -161,6 +161,7 @@ const PROJECTS = [
     video: "https://www.youtube.com/embed/KmauFZWv4-4",
     links: [
       { label: "Play on itch.io", url: "https://futuregames.itch.io/prismofdarkness", kind: "itch" },
+      { label: "Code", url: "https://github.com/zax00000/GP4", kind: "github" },
     ],
   },
 
@@ -239,7 +240,7 @@ const PROJECTS = [
       { src: "assets/games/exorcism-of-elizabeth/07.jpg", caption: "The settings menu I made, opened from the pause menu: rebindable keys and mouse sensitivity, volume for each sound channel including voice chat, and video options." },
     ],
     video: "",
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/GP3", kind: "github" }],
   },
 
   {
@@ -310,6 +311,7 @@ const PROJECTS = [
     video: "https://www.youtube.com/embed/o8Hqj9x4lXU",
     links: [
       { label: "Download on itch.io", url: "https://futuregames.itch.io/ecdysis", kind: "itch" },
+      { label: "Code", url: "https://github.com/zax00000/Ecdysis", kind: "github" },
     ],
   },
 
@@ -373,6 +375,7 @@ const PROJECTS = [
     video: "",
     links: [
       { label: "Play on itch.io", url: "https://futuregames.itch.io/thesedemonsofmine", kind: "itch" },
+      { label: "Code", url: "https://github.com/zax00000/TheseDemonsOfMine", kind: "github" },
     ],
   },
 
@@ -415,7 +418,7 @@ const PROJECTS = [
       { src: "assets/games/island-shaper/02.jpg", caption: "Up close: the rails and sleepers follow a smooth curve over flat tiles and ramps, and the train runs back and forth between its two stations." },
       { src: "assets/games/island-shaper/03.jpg", caption: "Pressing the R key makes a new random world from a new seed." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/IslandShaper", kind: "github" }],
   },
   {
     id: "crypt-hero",
@@ -456,7 +459,7 @@ const PROJECTS = [
       { src: "assets/games/crypt-hero/03.jpg", caption: "Leather Armor and the Ruby Ring equipped: armor class goes from 4 to 10 and max life from 31 to 37." },
       { src: "assets/games/crypt-hero/04.jpg", caption: "Five points in Strength unlock the Short Sword (needs 20): damage goes from 4 to 8." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/CryptHero", kind: "github" }],
   },
 
   {
@@ -497,7 +500,7 @@ const PROJECTS = [
       { src: "assets/games/rival-tribes/02.jpg", caption: "Turn 44: ten red and eleven blue soldiers wait by their capitals." },
       { src: "assets/games/rival-tribes/03.jpg", caption: "Turn 65: Red has taken every village and wins." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/RivalTribes", kind: "github" }],
   },
 
   {
@@ -531,7 +534,7 @@ const PROJECTS = [
       { src: "assets/games/family-sim/01.jpg", caption: "Each sim's needs and action queue on the left, the house on the right." },
       { src: "assets/games/family-sim/02.jpg", caption: "Later the same day: Leo has gone to play on the computer." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/FamilySim", kind: "github" }],
   },
 
   {
@@ -572,7 +575,7 @@ const PROJECTS = [
       { src: "assets/games/turn-based-game/03.jpg", caption: "Red's turn: the AI soldier (yellow) has walked into range of the closest Blue unit and attacks it (red). Grey units are done for this turn." },
       { src: "assets/games/turn-based-game/04.jpg", caption: "The start of a match: four units a side, with the controls and rules on screen." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/TurnBasedGame", kind: "github" }],
   },
 
   {
@@ -606,7 +609,7 @@ const PROJECTS = [
       { src: "assets/games/top-down-shooter/02.jpg", caption: "Slow green zombies and a fast red runner." },
       { src: "assets/games/top-down-shooter/03.jpg", caption: "The start of a run: the orange shotgun lies on the floor." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/TopDownShooter", kind: "github" }],
   },
 
   {
@@ -637,7 +640,7 @@ const PROJECTS = [
     shots: [
       { src: "assets/games/pebble/01.jpg", caption: "Aiming: the guide shows where the ball will fly." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/Pebble", kind: "github" }],
   },
 
   {
@@ -674,7 +677,7 @@ const PROJECTS = [
       { src: "assets/games/prop-hunt/04.jpg", caption: "Round over: the caught hider is locked in the cage." },
       { src: "assets/games/prop-hunt/05.jpg", caption: "The lobby with two players connected, waiting for everyone to press R." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unreal-cpp-projects/tree/main/PropHunt", kind: "github" }],
   },
 
   {
@@ -712,7 +715,7 @@ const PROJECTS = [
       { src: "assets/games/snow-shader/03.jpg", caption: "The snow material on a preview sphere, with the HDR sparkle that fresh snow gets." },
       { src: "assets/games/snow-shader/04.jpg", caption: "Shader Complexity view in the editor, with the pixel (PS) and vertex (VS) shader cost marked on the scale." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unreal-cpp-projects/tree/main/DeformableSnow", kind: "github" }],
   },
 
   {
@@ -753,7 +756,7 @@ const PROJECTS = [
       { src: "assets/games/dots-engine/01.jpg", caption: "Leaderboard mode with 40 000 dots: about 385 FPS and 124 MB in the panel." },
       { src: "assets/games/dots-engine/02.jpg", caption: "The same mode with 200 dots, where single dots and their sizes are easy to see." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unreal-cpp-projects/tree/main/DotsEngine", kind: "github" }],
   },
 
   {
@@ -784,7 +787,7 @@ const PROJECTS = [
       { src: "assets/games/mycraft/02.jpg", caption: "The same build from another side; the selected type switches between red, green and blue." },
       { src: "assets/games/mycraft/03.jpg", caption: "Right-click knocks cubes out: a gap in the base, and the Destroyed counter goes up." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unreal-cpp-projects/tree/main/MyCraft", kind: "github" }],
   },
 
   {
@@ -819,7 +822,7 @@ const PROJECTS = [
       { src: "assets/games/mini-rts/02.jpg", caption: "Ten wood brought in before the minute is up, and the round ends with \"You Win!\"." },
       { src: "assets/games/mini-rts/03.jpg", caption: "The main menu the game starts in." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unreal-cpp-projects/tree/main/MiniRTS", kind: "github" }],
   },
 
   {
@@ -853,7 +856,7 @@ const PROJECTS = [
       { src: "assets/games/kim-ai/02.jpg", caption: "Kim on the way to the next burger." },
       { src: "assets/games/kim-ai/03.jpg", caption: "Kim at the start of the level." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unity-csharp-projects/tree/main/Kim", kind: "github" }],
   },
 
   {
@@ -888,7 +891,7 @@ const PROJECTS = [
       { src: "assets/games/card-game/03.jpg", caption: "Fireball sets an area on fire; each tile burns out on its own timer." },
       { src: "assets/games/card-game/04.jpg", caption: "Lightning Strike jumps from skeleton to skeleton along the longest chain it can find, hitting each one for 25–40 damage." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unity-csharp-projects/tree/main/DungeonCardBattler", kind: "github" }],
   },
 
   {
@@ -923,7 +926,7 @@ const PROJECTS = [
       { src: "assets/games/data-structures/02.jpg", caption: "Task 3: even values go into a Stack, odd ones into a Queue, then they are read back in turn." },
       { src: "assets/games/data-structures/03.jpg", caption: "Task 6: a dictionary built from pairs of letters translates the message letter by letter." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unity-csharp-projects/tree/main/DataStructures", kind: "github" }],
   },
 
   {
@@ -961,7 +964,7 @@ const PROJECTS = [
       { src: "assets/games/vampire-survivors-like/04.jpg", caption: "The pause menu." },
       { src: "assets/games/vampire-survivors-like/05.jpg", caption: "Main menu with the saved high score." },
     ],
-    links: [],
+    links: [{ label: "Code", url: "https://github.com/zax00000/unity-csharp-projects/tree/main/SurvivorsLike", kind: "github" }],
   },
 ];
 
