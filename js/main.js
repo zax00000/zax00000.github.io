@@ -197,7 +197,7 @@
       if (SITE[key]) node.textContent = SITE[key];
     });
 
-    document.title = SITE.name + " - " + SITE.role;
+    document.title = SITE.name + " | " + SITE.role;
     const yearNode = $("#year");
     if (yearNode) yearNode.textContent = new Date().getFullYear();
 
@@ -356,7 +356,7 @@
     card.appendChild(mediaBox);
 
     const body = el("div", "ccard-body");
-    const context = (project.context || "").replace(/^Futuregames\s+-\s+/, "");
+    const context = (project.context || "").replace(/^Futuregames,\s+/, "");
     if (context) body.appendChild(el("span", "ccard-context", context));
     body.appendChild(el("h3", null, project.title));
     if (project.subtitle) body.appendChild(el("p", "ccard-subtitle", project.subtitle));
