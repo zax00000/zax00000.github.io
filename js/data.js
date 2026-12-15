@@ -11,7 +11,7 @@ const SITE = {
   tagline:
     "I'm a gameplay programmer focused on enemy AI, combat and Unreal's Gameplay Ability System.",
   taglineSub:
-    "Four team games at Futuregames in Unity and Unreal Engine 5 — the only programmer on two of them. " +
+    "Four team games at Futuregames in Unity and Unreal Engine 5, two of them as the only programmer. " +
     "Looking for an internship or a junior role.",
 
   location: "Warsaw, Poland",
@@ -29,8 +29,8 @@ const SITE = {
   about: [
     "I'm a game programmer from Warsaw, in my final year of Computer Science " +
       "(Multimedia) at PJATK and studying game programming at Futuregames.",
-    "What I enjoy most is the part of a game players push against — enemies, combat " +
-      "and abilities — and the systems that have to hold up around it, from a party that " +
+    "What I enjoy most is the part of a game players push against: enemies, combat " +
+      "and abilities. I also like the systems around it, from a party that " +
       "keeps its state across a whole run to a lobby that keeps friends in sync. On small " +
       "teams I've often been the only programmer, so I'm used to working directly with " +
       "designers and artists and turning their ideas into something playable.",
@@ -53,11 +53,11 @@ const TIMELINE = {
     {
       org: "Polish-Japanese Academy of Information Technology (PJATK), Warsaw",
       period: "Final year",
-      title: "Computer Science — Multimedia specialization",
+      title: "Computer Science, Multimedia specialization",
     },
     {
       org: "Futuregames",
-      period: "Sep 2025 — present",
+      period: "Sep 2025 - present",
       title: "Game Programming",
       meta: "Unity | Unreal Engine 5 | Team projects",
       bullets: [
@@ -70,7 +70,7 @@ const TIMELINE = {
   experience: [
     {
       org: "Statistics Poland (GUS), Warsaw",
-      period: "Sep — Dec 2024",
+      period: "Sep - Dec 2024",
       title: "IT Intern",
       bullets: [
         "Processed statistical data in R / RStudio.",
@@ -79,7 +79,7 @@ const TIMELINE = {
     },
     {
       org: "Bi Rabbit, Warsaw",
-      period: "May — Jun 2024",
+      period: "May - Jun 2024",
       title: "IT Intern",
       bullets: [
         "Set up and configured virtual servers on Linux and Windows Server.",
@@ -99,11 +99,11 @@ const PROJECTS = [
     status: "Released on itch.io",
     title: "Prism Of Darkness",
     subtitle: "A reactive turn-based RPG in a dark-fantasy world, where you parry and time your hits.",
-    context: "Futuregames — Team Project 4",
+    context: "Futuregames, Team Project 4",
     year: "2026",
     duration: "5 weeks (incl. 1 week prototyping)",
     team: "8 people (only programmer)",
-    role: "Programmer — Gameplay Systems & UI",
+    role: "Programmer, Gameplay Systems & UI",
     engine: "Unreal Engine 5.8 (Blueprints)",
     platforms: ["Windows"],
     summary:
@@ -111,7 +111,7 @@ const PROJECTS = [
       "across a node-based map and fights through cinematic encounters, parrying enemy " +
       "attacks and timing prompts to strengthen their own, under a risk-reward " +
       "stress system. I was the only programmer on an eight-person team, and built the run " +
-      "around the fights — the map, the party state carried between them, the tutorial " +
+      "around the fights: the map, the party state carried between them, the tutorial " +
       "and the input and UI layer.",
     contributions: [
       "Built the run map: each node sets up its own fight (how many enemies and heroes take " +
@@ -153,7 +153,7 @@ const PROJECTS = [
     tech: ["Unreal Engine 5", "Blueprints", "CommonUI", "Enhanced Input", "Turn-based combat"],
     thumb: "assets/games/prism-of-darkness/thumb.jpg",
     shots: [
-      { src: "assets/games/prism-of-darkness/01.jpg", caption: "A fight in the burning streets — the turn order runs down the right edge." },
+      { src: "assets/games/prism-of-darkness/01.jpg", caption: "A fight in the burning streets. The turn order runs down the right edge." },
       { src: "assets/games/prism-of-darkness/02.jpg", caption: "A melee hit, with the enemy's status effects above its health bar." },
       { src: "assets/games/prism-of-darkness/03.jpg", caption: "Skills play out as sequence-driven cinematic shots." },
       { src: "assets/games/prism-of-darkness/04.jpg", caption: "An enemy caster and its ghouls in the cathedral." },
@@ -171,19 +171,19 @@ const PROJECTS = [
     status: "Not publicly released",
     title: "Exorcism of Elizabeth",
     subtitle: "A first-person online co-op horror game set in a haunted mansion.",
-    context: "Futuregames — Team Project 3",
+    context: "Futuregames, Team Project 3",
     year: "2026",
     duration: "7 weeks",
     team: "12 people (2 programmers)",
-    role: "Programmer — Multiplayer, Voice & Text Chat",
+    role: "Programmer, Multiplayer, Voice & Text Chat",
     engine: "Unreal Engine 5.7 (Blueprints)",
     platforms: ["PC"],
     summary:
       "A first-person online co-op horror game: players team up in a haunted mansion " +
       "to exorcise the ghost of Elizabeth. Built entirely in Blueprints over seven " +
-      "weeks. As one of two programmers I owned the multiplayer layer — the Steam " +
+      "weeks. As one of two programmers I made the multiplayer part: the Steam " +
       "connection that lets friends " +
-      "join each other, the lobby, proximity voice chat and text chat — plus the portal " +
+      "join each other, the lobby, proximity voice chat and text chat. I also made the portal " +
       "system and the settings menu.",
     contributions: [
       "Connected the game to Steam: a friends list in the lobby, with avatars and online " +
@@ -204,7 +204,7 @@ const PROJECTS = [
         "and moves the player there when they step through.",
       "The settings menu: rebindable keys and mouse sensitivity, a volume slider for each " +
         "sound channel (master, effects, music, ambience, voice chat), and video options such " +
-        "as pixelization, shadows, resolution, V-Sync and a frame cap — all saved between " +
+        "as pixelization, shadows, resolution, V-Sync and a frame cap. All of it is saved between " +
         "sessions.",
     ],
     highlight: {
@@ -248,22 +248,22 @@ const PROJECTS = [
     featured: true,
     status: "Prototype",
     title: "Ecdysis",
-    subtitle: "A mobile action platformer about surviving a monster-filled cave — or becoming a monster yourself.",
-    context: "Futuregames — Team Project 2",
+    subtitle: "A mobile action platformer about surviving a monster-filled cave, or becoming a monster yourself.",
+    context: "Futuregames, Team Project 2",
     year: "2026",
     duration: "4 weeks",
     team: "10 people (2 programmers)",
-    role: "Programmer — Enemy AI & Traps",
+    role: "Programmer, Enemy AI & Traps",
     engine: "Unity 6 (C#)",
     platforms: ["Android"],
     summary:
       "A Metroidvania-inspired action platformer for Android: fight your way through a " +
       "cave system full of monsters and find a way out. Built in four weeks by a " +
-      "10-person team with two programmers — I wrote the enemy AI, including its " +
+      "10-person team with two programmers. I wrote the enemy AI, including its " +
       "behaviour-tree framework, and the environmental traps.",
     contributions: [
-      "Wrote my own small behaviour-tree system and built every enemy on it — melee, " +
-        "charging and ranged enemies and two bosses — from reusable pieces such as detect, " +
+      "Wrote my own small behaviour-tree system and built every enemy on it (melee, " +
+        "charging and ranged enemies and two bosses) from reusable pieces such as detect, " +
         "chase, patrol and attack. Enemies patrol until the player comes into range.",
       "Made 3D pathfinding work in a side-scrolling level: enemies only move along the " +
         "level's lane, only face left or right, and ranged enemies only shoot when the player " +
@@ -303,7 +303,7 @@ const PROJECTS = [
     tech: ["Unity 6", "C#", "Behaviour Trees", "NavMesh"],
     thumb: "assets/games/ecdysis/thumb.jpg",
     shots: [
-      { src: "assets/games/ecdysis/01.jpg", caption: "The Stone Boss — its ground-pound shockwave can be jumped over." },
+      { src: "assets/games/ecdysis/01.jpg", caption: "The Stone Boss. Its ground-pound shockwave can be jumped over." },
       { src: "assets/games/ecdysis/02.jpg", caption: "Several enemy types fighting the player at once." },
       { src: "assets/games/ecdysis/03.jpg", caption: "Enemies closing in from both sides of the lane." },
       { src: "assets/games/ecdysis/04.jpg", caption: "The lava section of the cave." },
@@ -321,20 +321,20 @@ const PROJECTS = [
     status: "Released on itch.io",
     title: "These Demons of Mine",
     subtitle: "A 3D action-platformer where you fight anxiety, stress and fear made flesh.",
-    context: "Futuregames — Team Project 1",
+    context: "Futuregames, Team Project 1",
     year: "2025",
     duration: "3 weeks",
     team: "12 people (only programmer)",
-    role: "Programmer — Enemy AI & UI",
+    role: "Programmer, Enemy AI & UI",
     engine: "Unity 6 (C#)",
     platforms: ["Windows"],
     summary:
       "A surreal 3D action-platformer about facing your inner monsters: move, dash, " +
       "wall-jump and parry through enemies that embody anxiety, stress and fear. My " +
       "first Unity team project, built in three weeks by a 12-person team where I was " +
-      "the only programmer — my focus was the enemy AI, plus helping implement the UI and menus.",
+      "the only programmer. I focused on the enemy AI and helped implement the UI and menus.",
     contributions: [
-      "Built all three enemy types — Fear, Stress and Slime — each with its own movement, " +
+      "Built all three enemy types (Fear, Stress and Slime), each with its own movement, " +
         "attack pattern and reaction to being hit.",
       "Fear: an ambush that opens decoy portals around the player, then strikes with a " +
         "scythe from the last one. A parry pulls Fear out into a melee fight; every cycle the " +
@@ -354,11 +354,11 @@ const PROJECTS = [
       problem:
         "Stress spawns its eight copies one by one over several seconds. If each copy " +
         "started chasing the moment it appeared, they would reach the player in a trickle " +
-        "and could be cut down individually — the opposite of an overwhelming swarm.",
+        "and could be cut down one at a time, so it would not feel like a swarm.",
       solution:
         "The original enemy leads the group: each copy reports to it when it appears and " +
         "waits without attacking. When the last copy is out and a short moment has passed, " +
-        "the leader starts the whole group at once — they can deal damage, start running " +
+        "the leader starts the whole group at once. They can deal damage, start running " +
         "and all head for the player together. A copy that dies drops out of the group.",
       result:
         "Stress hits as one wave of enemies rather than a queue, which is what makes the " +
@@ -368,7 +368,7 @@ const PROJECTS = [
     thumb: "assets/games/these-demons-of-mine/thumb.jpg",
     shots: [
       { src: "assets/games/these-demons-of-mine/02.jpg", caption: "Stress: one enemy splits into a swarm that rushes the player as a single wave." },
-      { src: "assets/games/these-demons-of-mine/03.jpg", caption: "Fear in melee — it only steps out of its portals after the player parries its scythe." },
+      { src: "assets/games/these-demons-of-mine/03.jpg", caption: "Fear in melee. It only steps out of its portals after the player parries its scythe." },
       { src: "assets/games/these-demons-of-mine/04.jpg", caption: "Wall-jumping clear of the Stress swarm." },
       { src: "assets/games/these-demons-of-mine/01.jpg", caption: "Mushroom platforms in the forest level." },
     ],
@@ -385,7 +385,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Island Shaper",
     subtitle: "A terrain editor in the style of old tycoon games: shape the land, build stations, and the railway finds its own way.",
-    context: "Futuregames — Specialization, week 7",
+    context: "Futuregames, Specialization, week 7",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -426,7 +426,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Crypt Hero",
     subtitle: "An action-RPG prototype: stats with modifiers, two skills, loot and a Diablo-style inventory.",
-    context: "Futuregames — Specialization, week 6",
+    context: "Futuregames, Specialization, week 6",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -443,9 +443,8 @@ const PROJECTS = [
         "bonuses remove themselves.",
       "Stats are only recalculated when something changes, and the HUD updates when it is " +
         "told to instead of checking every frame.",
-      "Two skills — Firebolt, a projectile that gets stronger with Magic, and War Cry, a " +
-        "timed boost to damage and armor class — with mana costs, cooldowns and a message " +
-        "saying why a skill can't be cast.",
+      "Two skills with mana costs, cooldowns and a message saying why a skill can't be cast: " +
+        "Firebolt, a projectile that gets stronger with Magic, and War Cry, a timed boost to damage and armor class.",
       "An 8 × 4 bag where items take several cells, equipment slots with stat requirements, " +
         "a potion belt, and loot that goes straight into the bag.",
       "Combat with a to-hit roll against armor class and a damage roll, and level-ups that " +
@@ -468,7 +467,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Rival Tribes",
     subtitle: "Two AI tribes play a strategy game against each other: utility AI picks the goal, GOAP plans the moves.",
-    context: "Futuregames — Specialization, week 5",
+    context: "Futuregames, Specialization, week 5",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -479,15 +478,15 @@ const PROJECTS = [
       "until one of them has no villages left or 100 turns have passed. Every turn each tribe " +
       "collects food and wood, then builds a village, farm, mill or barracks, trains a soldier or attacks.",
     contributions: [
-      "Utility AI picks each tribe's long-term goal — expand, build an army or attack — " +
+      "Utility AI picks each tribe's long-term goal (expand, build an army or attack) " +
         "from both tribes' situation and the tribe's personality, and sticks with its goal a " +
         "little so it doesn't switch every turn when the scores are close.",
-      "A GOAP planner that uses A* to find the fastest way to the goal — not across the " +
+      "A GOAP planner that uses A* to find the fastest way to the goal, not across the " +
         "map, but through the states the tribe could be in (resources, buildings, soldiers). " +
         "A plan costs the number of turns it takes, including waiting for income, so the AI " +
         "builds a farm or a mill first when that gets it there sooner.",
       "Replanning when the goal changes, the plan is finished, or the next step can no " +
-        "longer be done or paid for — for example when the enemy has trained more soldiers.",
+        "longer be done or paid for, for example when the enemy has trained more soldiers.",
       "An economy based on what each tribe owns, and new villages placed on the best free " +
         "spot nearby.",
       "HUD panels with each tribe's resources, goal scores, current plan and why it last " +
@@ -509,7 +508,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Family Sim",
     subtitle: "A family of four looks after its own needs with utility AI.",
-    context: "Futuregames — Specialization, week 4",
+    context: "Futuregames, Specialization, week 4",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -543,7 +542,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Turn Based Tactics",
     subtitle: "Blue against an AI-controlled Red on a 10 × 10 board.",
-    context: "Futuregames — Specialization, week 3",
+    context: "Futuregames, Specialization, week 3",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -559,7 +558,7 @@ const PROJECTS = [
       "A board made of tiles placed by hand in the level: each tile works out its own place " +
         "on the grid, so the board can be reshaped in the editor, and a wall is simply a " +
         "missing tile.",
-      "Tile colours show the options of the selected unit — green to move, red to attack — " +
+      "Tile colours show the options of the selected unit (green to move, red to attack) " +
         "and a right click only checks the colour of the tile under the mouse.",
       "Three unit types (soldier, sniper, brawler), each with its own health, move range, " +
         "attack range and damage.",
@@ -584,7 +583,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Top Down Shooter",
     subtitle: "Survive 50 zombies in a small arena with a pistol and a shotgun.",
-    context: "Futuregames — Specialization, week 2",
+    context: "Futuregames, Specialization, week 2",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -618,7 +617,7 @@ const PROJECTS = [
     group: "specialization",
     title: "Pebble",
     subtitle: "A Peggle-like built on Unreal's Chaos physics.",
-    context: "Futuregames — Specialization, week 1",
+    context: "Futuregames, Specialization, week 1",
     year: "2026",
     duration: "1 week",
     team: "Solo",
@@ -649,7 +648,7 @@ const PROJECTS = [
     group: "unreal",
     title: "Prop Hunt",
     subtitle: "Online hide-and-seek for 2–8 players: hiders turn into props, the hunter finds them.",
-    context: "Futuregames — Network Programming",
+    context: "Futuregames, Network Programming",
     year: "2026",
     team: "Solo",
     role: "Gameplay & network programmer",
@@ -686,13 +685,13 @@ const PROJECTS = [
     group: "unreal",
     title: "Deformable Snow",
     subtitle: "A snow material that remembers where the player walked: prints, ridges, drifts and sparkle.",
-    context: "Futuregames — 3D & Shader Programming",
+    context: "Futuregames, 3D & Shader Programming",
     year: "2026",
     team: "Solo",
     role: "Shader programmer",
     engine: "Unreal Engine 5.8 (Materials, Blueprints)",
     summary:
-      "There is no snow simulation. A 256×256 render target stores one number per spot — how " +
+      "There is no snow simulation. A 256×256 render target stores one number per spot: how " +
       "far the snow there is pressed down. A Blueprint stamps the player's feet into it every " +
       "frame, and the snow material reads it back to sink, colour and shade the ground.",
     contributions: [
@@ -722,9 +721,9 @@ const PROJECTS = [
     id: "dots-engine",
     featured: false,
     group: "unreal",
-    title: "DotsEngine — 40 000 Dots",
+    title: "DotsEngine: 40 000 Dots",
     subtitle: "Optimising a deliberately slow C++ engine until it runs 40 000 colliding dots.",
-    context: "Futuregames — Computer Technology",
+    context: "Futuregames, Computer Technology",
     year: "2026",
     team: "Solo",
     role: "Engine programmer (optimisation)",
@@ -739,13 +738,13 @@ const PROJECTS = [
         "collision without freeing the old ones. Now all dots share one, and a dead dot's " +
         "slot is reused.",
       "Rendering: all dots are drawn in one go instead of one by one.",
-      "Collisions: the original checked every pair of dots twice — 1.6 billion checks at 40 " +
+      "Collisions: the original checked every pair of dots twice, 1.6 billion checks at 40 " +
         "000 dots. Now an octree finds only the pairs that are close, each of them once.",
       "Threading: worker threads are made once and reused. Each thread moves its own share " +
         "of dots without waiting on the others, and finding pairs and preparing the drawing " +
         "run on threads too.",
       "Bounces: colliding dots are pushed apart by exactly how much they overlap, the " +
-        "lighter one moving more, and bounce off each other — the original left them " +
+        "lighter one moving more, and bounce off each other. The original left them " +
         "overlapping, so they collided again every frame.",
       "Measured with the Tracy profiler: timings for each system and graphs of the numbers " +
         "for every frame.",
@@ -765,7 +764,7 @@ const PROJECTS = [
     group: "unreal",
     title: "MyCraft",
     subtitle: "Place and remove coloured cubes, Minecraft-style.",
-    context: "Futuregames — Game Programming with C++",
+    context: "Futuregames, Game Programming with C++",
     year: "2026",
     team: "Solo",
     role: "Programmer",
@@ -796,7 +795,7 @@ const PROJECTS = [
     group: "unreal",
     title: "Mini RTS",
     subtitle: "Buy woodchoppers with gold and bring in ten wood before the minute is up.",
-    context: "Futuregames — Game Programming with C++",
+    context: "Futuregames, Game Programming with C++",
     year: "2026",
     team: "Solo",
     role: "Programmer",
@@ -829,9 +828,9 @@ const PROJECTS = [
     id: "kim-ai",
     featured: false,
     group: "unity",
-    title: "Kim — Pathfinding AI",
+    title: "Kim: Pathfinding AI",
     subtitle: "Kim collects every burger and reaches the exit while zombies roam the yard.",
-    context: "Futuregames — Artificial Intelligence",
+    context: "Futuregames, Artificial Intelligence",
     year: "2025–26",
     team: "Solo",
     role: "AI programmer",
@@ -841,7 +840,7 @@ const PROJECTS = [
       "the goal without getting caught by zombies. The level, grid and zombies came with the " +
       "course; I wrote Kim's decision making and pathfinding.",
     contributions: [
-      "Decision making: a state machine that re-checks its priorities every frame — flee when " +
+      "Decision making: a state machine that re-checks its priorities every frame: flee when " +
         "a zombie is close, otherwise go for the nearest burger, and head for the goal once " +
         "all burgers are collected.",
       "A* pathfinding on the grid, with an extra cost on tiles near zombies so Kim's routes " +
@@ -865,18 +864,18 @@ const PROJECTS = [
     group: "unity",
     title: "Dungeon Card Battler",
     subtitle: "A hero's party holds off skeletons with a hand of spell cards.",
-    context: "Futuregames — Data Structures & Algorithms",
+    context: "Futuregames, Data Structures & Algorithms",
     year: "2025",
     team: "Solo",
     role: "Programmer",
     engine: "Unity 6 (C#)",
     summary:
-      "A grid battle where you cast spell cards — Fireball, Firewall, Lightning Strike and " +
-      "Heal — at skeletons marching on your knights, paying for each card with mana. The " +
+      "A grid battle where you cast spell cards (Fireball, Firewall, Lightning Strike and " +
+      "Heal) at skeletons marching on your knights, paying for each card with mana. The " +
       "game framework came with the course; my part was the data structures behind the " +
       "cards and the spells.",
     contributions: [
-      "The deck: draw and discard piles as stacks — you draw from the top, and when the " +
+      "The deck: draw and discard piles as stacks. You draw from the top, and when the " +
         "draw pile runs out the discard pile is shuffled back in.",
       "Firewall: the tiles are lined up in a queue, growing north and south from the " +
         "target, and catch fire one by one, so the wall spreads across the board.",
@@ -900,7 +899,7 @@ const PROJECTS = [
     group: "unity",
     title: "Data Structures Exercises",
     subtitle: "Six puzzles that decode a hidden message, each with a different data structure.",
-    context: "Futuregames — Data Structures & Algorithms",
+    context: "Futuregames, Data Structures & Algorithms",
     year: "2025",
     team: "Solo",
     role: "Programmer",
@@ -914,7 +913,7 @@ const PROJECTS = [
       "Lists, stacks and queues: an interleaved message split into a Stack and a Queue and " +
         "read back alternately.",
       "Binary search trees: each word goes into its own tree and is read back in pre-order, " +
-        "reverse in-order, post-order or level order — traversals I wrote myself.",
+        "reverse in-order, post-order or level order. I wrote the traversals myself.",
       "Recursion: a function that keeps dividing a value by 4 until it drops below 128.",
       "A dictionary built from pairs of letters, used to translate the message letter by " +
         "letter.",
@@ -935,7 +934,7 @@ const PROJECTS = [
     group: "unity",
     title: "Survivors-like",
     subtitle: "The final assignment of the C# course: a top-down horde survival game.",
-    context: "Futuregames — Game Programming with C#",
+    context: "Futuregames, Game Programming with C#",
     year: "2025",
     team: "Solo",
     role: "Programmer",
@@ -945,8 +944,8 @@ const PROJECTS = [
       "with a sword orbiting around them and shoots towards the mouse, enemies swarm in, " +
       "every kill gives experience, and each level up pauses the game for a choice of upgrade.",
     contributions: [
-      "Game flow as a state machine in the GameManager — playing, paused, level-up and " +
-        "death — with a pause menu, a game-over screen with restart, and a settings scene " +
+      "Game flow as a state machine in the GameManager (playing, paused, level-up and " +
+        "death), with a pause menu, a game-over screen with restart, and a settings scene " +
         "(volume, fullscreen, V-Sync).",
       "Experience bar and level display; three upgrades on level up: movement speed, damage " +
         "and max health.",
