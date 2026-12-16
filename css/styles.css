@@ -24,7 +24,7 @@
 
   /* layout */
   --rail-w:   336px;
-  --max:      1060px;
+  --max:      1480px;
   --max-text: 68ch;
   --gutter:   clamp(1.25rem, 3.5vw, 3.25rem);
   --radius:   14px;
@@ -131,8 +131,9 @@ body::after {
 
 .content {
   margin-left: var(--rail-w);
-  max-width: calc(var(--max) + var(--gutter) * 2);
-  padding-inline: var(--gutter);
+  /* fills the space next to the menu, and stays centred in it on very wide screens */
+  padding-inline: max(var(--gutter), calc((100vw - var(--rail-w) - var(--max)) / 2));
+  overflow-x: clip; /* the glow behind the intro must not widen the page */
 }
 
 .section { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
@@ -1068,13 +1069,30 @@ body::after {
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* responsive */
+@media (min-width: 1500px) {
+  .pcard { grid-template-columns: minmax(0, max(400px, 36%)) minmax(0, 1fr); gap: 2rem; }
+  .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .intro-lead { font-size: 2.35rem; line-height: 1.32; }
+  .intro-sub { font-size: 1.2rem; }
+
+  .pcard h3 { font-size: 1.55rem; }
+  .pcard-subtitle { font-size: 1.02rem; }
+  .facts strong { font-size: 0.9rem; }
+
+  /* experience and education next to each other */
+  #timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; }
+  .tl-group + .tl-group { margin-top: 0; }
+  .about-text { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .about-text p { margin: 0; }
+}
+
 @media (max-width: 1100px) {
   .pcard { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
 }
 
 @media (max-width: 900px) {
   :root { --topbar-h: 56px; }
-  main { overflow-x: clip; } /* the glow behind the intro must not widen the page */
 
   .topbar {
     display: flex;
@@ -1126,7 +1144,7 @@ body::after {
   }
   .rail.is-open { left: 0; opacity: 1; pointer-events: auto; }
 
-  .content { margin-left: 0; max-width: none; }
+  .content { margin-left: 0; padding-inline: var(--gutter); }
 
   .rail-backdrop {
     position: fixed;

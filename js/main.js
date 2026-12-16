@@ -346,7 +346,7 @@
     if (L.itch)     railLinks.appendChild(iconLink(L.itch, "itch", "itch.io"));
     if (L.linkedin) railLinks.appendChild(iconLink(L.linkedin, "linkedin", "LinkedIn"));
     if (SITE.email) railLinks.appendChild(iconLink("mailto:" + SITE.email, "mail", "Email"));
-    if (L.cv)       railLinks.appendChild(iconLink(L.cv, "doc", "Résumé"));
+    if (L.cv)       railLinks.appendChild(iconLink(L.cv, "doc", "CV"));
   }
 
   // intro
@@ -360,7 +360,7 @@
     work.appendChild(el("span", null, "View my work"));
     actions.appendChild(work);
 
-    if (L.cv)   actions.appendChild(linkButton({ label: "Résumé", url: L.cv, kind: "doc" }));
+    if (L.cv)   actions.appendChild(linkButton({ label: "CV", url: L.cv, kind: "doc" }));
     if (L.itch) actions.appendChild(linkButton({ label: "itch.io", url: L.itch, kind: "itch" }));
 
     const shipped  = PROJECTS.filter((p) => p.featured).length;
