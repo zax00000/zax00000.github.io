@@ -230,6 +230,8 @@ const PROJECTS = [
     },
     tech: ["Unreal Engine 5", "Blueprints", "Online multiplayer", "Steam", "Voice chat"],
     thumb: "assets/games/exorcism-of-elizabeth/thumb.jpg",
+    clip: "assets/games/exorcism-of-elizabeth/clip.mp4",
+    clipCaption: "Two players get ready in the lobby and start the match. Then the text chat, the pixel filter switched off in the settings, and three portal doors. They look like any other door in the house, but each one leads to a room on a different floor, and you can already see that room before you step through. The other player goes through the first one, and you walk through the next two yourself. Brightened a little.",
     shots: [
       { src: "assets/games/exorcism-of-elizabeth/01.jpg", caption: "The lobby with Steam: each player gets a platform with their Steam name, avatar and ready state, and Start Match unlocks once players are ready." },
       { src: "assets/games/exorcism-of-elizabeth/02.jpg", caption: "The + slots open the Steam friend list, with an invite button per friend (friends' names blurred)." },
@@ -246,7 +248,7 @@ const PROJECTS = [
   {
     id: "ecdysis",
     featured: true,
-    status: "Prototype",
+    status: "Available on itch.io",
     title: "Ecdysis",
     subtitle: "A mobile action platformer about surviving a monster-filled cave, or becoming a monster yourself.",
     context: "Futuregames, Team Project 2",
@@ -372,7 +374,7 @@ const PROJECTS = [
       { src: "assets/games/these-demons-of-mine/04.jpg", caption: "Wall-jumping clear of the Stress swarm." },
       { src: "assets/games/these-demons-of-mine/01.jpg", caption: "Mushroom platforms in the forest level." },
     ],
-    video: "",
+    video: "https://www.youtube.com/embed/3JCFWz0yUK4",
     links: [
       { label: "Play on itch.io", url: "https://futuregames.itch.io/thesedemonsofmine", kind: "itch" },
       { label: "Code", url: "https://github.com/zax00000/TheseDemonsOfMine", kind: "github" },
@@ -413,6 +415,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "Procedural mesh", "A* pathfinding", "Perlin noise", "Bézier curves"],
     thumb: "assets/games/island-shaper/thumb.jpg",
+    clip: "assets/games/island-shaper/clip.mp4",
+    clipCaption: "Raising a hill, then placing three stations: the railway finds its way around the hill, and trains start running. When the ground on the route is raised, the tracks go around it.",
     shots: [
       { src: "assets/games/island-shaper/01.jpg", caption: "Two hills raised with the tile tool and a peak with the corner tool; three stations joined by two railways, each with its own train." },
       { src: "assets/games/island-shaper/02.jpg", caption: "Up close: the rails and sleepers follow a smooth curve over flat tiles and ramps, and the train runs back and forth between its two stations." },
@@ -452,6 +456,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "RPG systems", "Inventory", "Data assets", "UMG"],
     thumb: "assets/games/crypt-hero/thumb.jpg",
+    clip: "assets/games/crypt-hero/clip.mp4",
+    clipCaption: "Putting on armor and a ring, then spending points on Strength after each level until the sword and the great axe can be equipped. The damage goes up with every step.",
     shots: [
       { src: "assets/games/crypt-hero/01.jpg", caption: "Level 2 with five stat points to spend, three skeletons closing in, and the tooltip of a dropped Sapphire Ring." },
       { src: "assets/games/crypt-hero/02.jpg", caption: "Firebolt has taken a skeleton down to 8 of 20 life; War Cry is active (damage 5, armor class 15)." },
@@ -494,6 +500,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "GOAP", "Utility AI", "A*", "Game AI"],
     thumb: "assets/games/rival-tribes/thumb.jpg",
+    clip: "assets/games/rival-tribes/clip.mp4",
+    clipCaption: "A whole match from the first villages to \"Red wins!\", sped up.",
     shots: [
       { src: "assets/games/rival-tribes/01.jpg", caption: "Turn 15: Red has picked Attack, Blue is building an army; the panels show the goal scores and each GOAP plan." },
       { src: "assets/games/rival-tribes/02.jpg", caption: "Turn 44: ten red and eleven blue soldiers wait by their capitals." },
@@ -529,6 +537,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "Utility AI", "Smart objects", "Game AI"],
     thumb: "assets/games/family-sim/thumb.jpg",
+    clip: "assets/games/family-sim/clip.mp4",
+    clipCaption: "An ordinary day, sped up: they sleep, eat, play on the computer and talk to each other, all on their own.",
     shots: [
       { src: "assets/games/family-sim/01.jpg", caption: "Each sim's needs and action queue on the left, the house on the right." },
       { src: "assets/games/family-sim/02.jpg", caption: "Later the same day: Leo has gone to play on the computer." },
@@ -568,6 +578,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "Turn-based", "Game AI", "Pathfinding"],
     thumb: "assets/games/turn-based-game/thumb.jpg",
+    clip: "assets/games/turn-based-game/clip.mp4",
+    clipCaption: "A battle cut short: moving, shooting and Red's turns, until Blue wins in round five.",
     shots: [
       { src: "assets/games/turn-based-game/01.jpg", caption: "A soldier selected: green tiles are where it can walk this turn, found step by step around the walls." },
       { src: "assets/games/turn-based-game/02.jpg", caption: "After moving up, the sniper's 7-tile range reaches three Red units, marked in red; a right click on one shoots it." },
@@ -603,6 +615,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "Gameplay"],
     thumb: "assets/games/top-down-shooter/thumb.jpg",
+    clip: "assets/games/top-down-shooter/clip.mp4",
+    clipCaption: "Starting with the pistol, then picking up the shotgun and using it on the green and red zombies.",
     shots: [
       { src: "assets/games/top-down-shooter/01.jpg", caption: "Zombies closing in on the hero, who has picked up the shotgun." },
       { src: "assets/games/top-down-shooter/02.jpg", caption: "Slow green zombies and a fast red runner." },
@@ -636,6 +650,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "Chaos physics"],
     thumb: "assets/games/pebble/thumb.jpg",
+    clip: "assets/games/pebble/clip.mp4",
+    clipCaption: "Two shots on the second level: pegs light up when the ball hits them and disappear once it is gone.",
     shots: [
       { src: "assets/games/pebble/01.jpg", caption: "Aiming: the guide shows where the ball will fly." },
     ],
@@ -669,6 +685,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "C++", "Replication", "RPCs", "Online sessions", "Steam"],
     thumb: "assets/games/prop-hunt/thumb.jpg",
+    clip: "assets/games/prop-hunt/clip.mp4",
+    clipCaption: "Finding a server in the browser and joining it, then a round seen from both sides: a hider turns into a crate, the hunter shoots the wrong crate (the red line), then finds the right one, and the hider ends up in the cage.",
     shots: [
       { src: "assets/games/prop-hunt/01.jpg", caption: "The hunt: the hunter is released and has three minutes to find the hiders." },
       { src: "assets/games/prop-hunt/02.jpg", caption: "A hider's view after turning into one of the blue cones on the map." },
@@ -708,6 +726,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "Materials", "Render targets", "Vertex displacement", "HDR & Bloom", "Blueprints"],
     thumb: "assets/games/snow-shader/thumb.jpg",
+    clip: "assets/games/snow-shader/clip.mp4",
+    clipCaption: "Running in a circle: footprints and ridges stay behind the character, then the snow slowly fills them in again.",
     shots: [
       { src: "assets/games/snow-shader/01.jpg", caption: "A looped trail behind the character: the snow sinks under the feet and a ridge rises along both edges." },
       { src: "assets/games/snow-shader/02.jpg", caption: "Close up: separate footprints on the left, and on the right a trench with a sunk, sparkling floor and a raised rim." },
@@ -721,8 +741,8 @@ const PROJECTS = [
     id: "dots-engine",
     featured: false,
     group: "unreal",
-    title: "DotsEngine: 40 000 Dots",
-    subtitle: "Optimising a deliberately slow C++ engine until it runs 40 000 colliding dots.",
+    title: "DotsEngine: 100 000 Dots",
+    subtitle: "Optimising a deliberately slow C++ engine: the goal was 40 000 colliding dots, mine also runs 100 000.",
     context: "Futuregames, Computer Technology",
     year: "2026",
     team: "Solo",
@@ -730,16 +750,17 @@ const PROJECTS = [
     engine: "C++ · OpenGL",
     summary:
       "The course hands out a small C++/OpenGL engine that bounces coloured dots around a box " +
-      "and is slow on purpose. The goal was Leaderboard mode with 40 000 dots at 60–100 FPS, " +
+      "and is slow on purpose. The goal was Leaderboard mode with 40 000 dots at 60–100 FPS, " +
       "under 300 MB and without memory leaks, using an octree and multithreading. My version " +
-      "runs it at about 380 FPS and 124 MB in a 1600×900 window.",
+      "runs it at about 380 FPS and 124 MB in a 1600×900 window. With 100 000 dots it still " +
+      "runs at about 100 FPS and 127 MB, as the clip shows.",
     contributions: [
       "Memory: every dot used to build its own sphere and shader, and rebuilt them on every " +
         "collision without freeing the old ones. Now all dots share one, and a dead dot's " +
         "slot is reused.",
       "Rendering: all dots are drawn in one go instead of one by one.",
-      "Collisions: the original checked every pair of dots twice, 1.6 billion checks at 40 " +
-        "000 dots. Now an octree finds only the pairs that are close, each of them once.",
+      "Collisions: the original checked every pair of dots twice, 1.6 billion checks at " +
+        "40 000 dots. Now an octree finds only the pairs that are close, each of them once.",
       "Threading: worker threads are made once and reused. Each thread moves its own share " +
         "of dots without waiting on the others, and finding pairs and preparing the drawing " +
         "run on threads too.",
@@ -751,8 +772,10 @@ const PROJECTS = [
     ],
     tech: ["C++", "OpenGL", "Octree", "Multithreading", "Instanced rendering", "Tracy"],
     thumb: "assets/games/dots-engine/thumb.jpg",
+    clip: "assets/games/dots-engine/clip.mp4",
+    clipCaption: "From 200 dots to 15 000, 40 000 and then 100 000 in Leaderboard mode, with the FPS and memory use in the panel.",
     shots: [
-      { src: "assets/games/dots-engine/01.jpg", caption: "Leaderboard mode with 40 000 dots: about 385 FPS and 124 MB in the panel." },
+      { src: "assets/games/dots-engine/01.jpg", caption: "Leaderboard mode with 40 000 dots: about 385 FPS and 124 MB in the panel." },
       { src: "assets/games/dots-engine/02.jpg", caption: "The same mode with 200 dots, where single dots and their sizes are easy to see." },
     ],
     links: [{ label: "Code", url: "https://github.com/zax00000/unreal-cpp-projects/tree/main/DotsEngine", kind: "github" }],
@@ -781,6 +804,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "Blueprints", "Enhanced Input", "UMG"],
     thumb: "assets/games/mycraft/thumb.jpg",
+    clip: "assets/games/mycraft/clip.mp4",
+    clipCaption: "Building with red, green and blue cubes, then knocking three of them out. Sped up.",
     shots: [
       { src: "assets/games/mycraft/01.jpg", caption: "A pyramid and three towers built in the game, with the HUD counting cubes created, destroyed and in the level." },
       { src: "assets/games/mycraft/02.jpg", caption: "The same build from another side; the selected type switches between red, green and blue." },
@@ -816,6 +841,8 @@ const PROJECTS = [
     ],
     tech: ["Unreal Engine 5", "Blueprints", "UMG"],
     thumb: "assets/games/mini-rts/thumb.jpg",
+    clip: "assets/games/mini-rts/clip.mp4",
+    clipCaption: "A round from the first worker to ten wood and \"You Win!\".",
     shots: [
       { src: "assets/games/mini-rts/01.jpg", caption: "Workers (the spheres) bought with gold, going between the resource nodes (the cones) and base; the wood total in the corner is at 8." },
       { src: "assets/games/mini-rts/02.jpg", caption: "Ten wood brought in before the minute is up, and the round ends with \"You Win!\"." },
@@ -850,6 +877,8 @@ const PROJECTS = [
     ],
     tech: ["Unity", "C#", "A*", "State machine", "Game AI"],
     thumb: "assets/games/kim-ai/thumb.jpg",
+    clip: "assets/games/kim-ai/clip.mp4",
+    clipCaption: "Level 3 seen from above: the yellow path leads to the next burger and the green one to the exit. Sped up.",
     shots: [
       { src: "assets/games/kim-ai/01.jpg", caption: "Level 1: Kim, two burgers, a zombie and the goal at the top." },
       { src: "assets/games/kim-ai/02.jpg", caption: "Kim on the way to the next burger." },
@@ -884,6 +913,8 @@ const PROJECTS = [
     ],
     tech: ["Unity", "C#", "Stack", "Queue", "Dictionary"],
     thumb: "assets/games/card-game/thumb.jpg",
+    clip: "assets/games/card-game/clip.mp4",
+    clipCaption: "Lightning Strike, Firewall and Fireball cast one after another at the skeletons.",
     shots: [
       { src: "assets/games/card-game/01.jpg", caption: "Aiming Firewall: the highlighted column shows where the wall will go." },
       { src: "assets/games/card-game/02.jpg", caption: "The wall spreads north and south from the target, one tile at a time." },
@@ -956,6 +987,8 @@ const PROJECTS = [
     ],
     tech: ["Unity", "C#", "State machine", "UI", "JSON save"],
     thumb: "assets/games/vampire-survivors-like/thumb.jpg",
+    clip: "assets/games/vampire-survivors-like/clip.mp4",
+    clipCaption: "Shooting one enemy after another while the swarm grows, with the sword circling the player. A level up gives a choice of upgrade.",
     shots: [
       { src: "assets/games/vampire-survivors-like/01.jpg", caption: "Level 2: the sword orbits the player while three enemy types close in." },
       { src: "assets/games/vampire-survivors-like/02.jpg", caption: "Level up pauses the game for one of three upgrades." },

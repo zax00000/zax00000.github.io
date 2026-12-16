@@ -20,6 +20,8 @@
     mail:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
     doc:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>',
     image:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
+    play:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2Z"/></svg>',
     site:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20"/></svg>',
   };
 
@@ -149,6 +151,101 @@
     img.src = src;
     frag.appendChild(img);
     return frag;
+  }
+
+  const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // short silent gameplay clip that loops, the poster is the .jpg next to it
+  function clipVideo(src, title) {
+    const video = el("video");
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.poster = src.replace(/\.mp4$/, ".jpg");
+    video.setAttribute("aria-label", title + " gameplay clip, no sound");
+    video.src = src;
+    return video;
+  }
+
+  // the cards play their video by themselves while they are on the screen
+  const autoPreview = !calmMotion.matches && "IntersectionObserver" in window &&
+    !(navigator.connection && navigator.connection.saveData);
+  const previews = new Map();
+  let previewsPaused = false;
+
+  function addPreview(card, mediaBox, project) {
+    if (!project.clip && !project.video) return;
+    const showMark = () => {
+      if (mediaBox.querySelector(".play-mark")) return;
+      const mark = el("span", "play-mark");
+      mark.innerHTML = ICONS.play;
+      mark.setAttribute("aria-hidden", "true");
+      mediaBox.appendChild(mark);
+    };
+    if (!autoPreview) { showMark(); return; }
+
+    let video = null;
+    previews.set(mediaBox, {
+      visible: false,
+      load() {
+        if (video) return;
+        video = el("video", "media-clip");
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.setAttribute("aria-hidden", "true");
+        video.addEventListener("playing", () => card.classList.add("is-playing"));
+        video.src = "assets/games/" + project.id + "/card.mp4";
+        mediaBox.appendChild(video);
+      },
+      play() {
+        this.load();
+        video.play().catch((err) => { if (err.name === "NotAllowedError") showMark(); });
+      },
+      stop() { if (video) video.pause(); },
+    });
+  }
+
+  function syncPreviews() {
+    previews.forEach((p) => (p.visible && !previewsPaused ? p.play() : p.stop()));
+  }
+
+  function wirePreviews() {
+    if (!previews.size) return;
+
+    // loads a bit before the card scrolls into view, so there is no wait
+    const loader = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        previews.get(entry.target).load();
+        loader.unobserve(entry.target);
+      });
+    }, { rootMargin: "700px 0px" });
+
+    const player = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const preview = previews.get(entry.target);
+        preview.visible = entry.intersectionRatio >= 0.4;
+        if (preview.visible && !previewsPaused) preview.play(); else preview.stop();
+      });
+    }, { threshold: [0, 0.4] });
+
+    previews.forEach((_, box) => { loader.observe(box); player.observe(box); });
+  }
+
+  // muted YouTube videos turn on automatic captions ("[music]"), this turns them off
+  function hideCaptions(frame) {
+    const off = JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] });
+    [1500, 3000, 4500].forEach((ms) => setTimeout(() => {
+      if (frame.isConnected) frame.contentWindow.postMessage(off, "https://www.youtube.com");
+    }, ms));
+  }
+
+  function youtubeId(url) {
+    return (url.match(/\/embed\/([\w-]+)/) || [])[1];
   }
 
   function tagList(tags) {
@@ -327,6 +424,7 @@
 
     const mediaBox = el("div", "pcard-media");
     mediaBox.appendChild(media(project.thumb, project.title + " screenshot", project.title, { seed: project.id }));
+    addPreview(card, mediaBox, project);
     card.appendChild(mediaBox);
 
     const body = el("div", "pcard-body");
@@ -353,6 +451,7 @@
 
     const mediaBox = el("div", "ccard-media");
     mediaBox.appendChild(media(project.thumb, project.title + " screenshot", project.title, { seed: project.id }));
+    addPreview(card, mediaBox, project);
     card.appendChild(mediaBox);
 
     const body = el("div", "ccard-body");
@@ -539,18 +638,26 @@
   function buildModal(project) {
     modalBody.textContent = "";
 
-    // first screenshot is already on top, so the gallery starts from the second
+    // without a video the first screenshot goes on top, so the gallery starts from the second
     const allShots = (project.shots || []).filter((s) => s && s.src);
-    const leadShot = !project.video && !project.featured && allShots.length ? allShots[0] : null;
+    const leadShot = !project.video && !project.clip && !project.featured && allShots.length ? allShots[0] : null;
 
     const hero = el("div", "modal-hero");
     if (project.video) {
       const frame = el("iframe");
-      frame.src = project.video;
+      // starts by itself from the beginning, without sound
+      frame.src = project.video + "?rel=0&playsinline=1" + (calmMotion.matches ? "" : "&autoplay=1&mute=1") +
+        "&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+      if (!calmMotion.matches) frame.addEventListener("load", () => hideCaptions(frame));
       frame.title = project.title + " trailer";
       frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       frame.allowFullscreen = true;
       hero.appendChild(frame);
+    } else if (project.clip) {
+      const clip = clipVideo(project.clip, project.title);
+      clip.controls = true;
+      clip.autoplay = !calmMotion.matches;
+      hero.appendChild(clip);
     } else if (leadShot) {
       hero.appendChild(media(leadShot.src, leadShot.caption || project.title, project.title, { eager: true, seed: project.id }));
     } else {
@@ -558,7 +665,19 @@
       hero.appendChild(media(src, project.title, project.title, { eager: true, seed: project.id }));
     }
     modalBody.appendChild(hero);
-    if (leadShot && leadShot.caption) modalBody.appendChild(el("p", "modal-hero-caption", leadShot.caption));
+    const heroCaption = !project.video && project.clip ? project.clipCaption : leadShot && leadShot.caption;
+    if (heroCaption) modalBody.appendChild(el("p", "modal-hero-caption", heroCaption));
+    if (project.video) {
+      const watch = el("p", "modal-hero-caption modal-hero-watch");
+      const a = el("a");
+      a.href = "https://www.youtube.com/watch?v=" + youtubeId(project.video);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = ICONS.youtube;
+      a.appendChild(el("span", null, "Watch on YouTube"));
+      watch.appendChild(a);
+      modalBody.appendChild(watch);
+    }
 
     const content = el("div", "modal-content");
     content.appendChild(metaRow(project));
@@ -657,6 +776,8 @@
     if (!project) return;
 
     lastFocused = document.activeElement;
+    previewsPaused = true;
+    syncPreviews();
     buildModal(project);
 
     modal.hidden = false;
@@ -673,6 +794,8 @@
     if (modal.hidden) return;
     modal.classList.remove("is-open");
     document.body.classList.remove("is-locked");
+    previewsPaused = false;
+    syncPreviews();
     history.replaceState(null, "", location.pathname + location.search);
 
     const done = () => {
@@ -698,7 +821,7 @@
       if (e.key === "Escape") closeModal();
       if (e.key !== "Tab" || modal.hidden) return;
 
-      const focusables = $$('a[href], button, iframe, [tabindex]:not([tabindex="-1"])', modal)
+      const focusables = $$('a[href], button, iframe, video[controls], [tabindex]:not([tabindex="-1"])', modal)
         .filter((n) => n.offsetParent !== null);
       if (!focusables.length) return;
 
@@ -812,6 +935,7 @@
     wireRail();
     wireReveal();
     wireModal();
+    wirePreviews();
   }
 
   if (document.readyState === "loading") {

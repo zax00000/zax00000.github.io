@@ -474,6 +474,32 @@ body::after {
 .pcard:hover .media-img,
 .mcard:hover .media-img { transform: scale(1.04); }
 
+/* gameplay clip over the thumbnail, it fades in once it is playing */
+.media-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* the click has to land on the card itself */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.is-playing .media-clip { opacity: 1; }
+.play-mark {
+  position: absolute;
+  bottom: 0.6rem; right: 0.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(7, 9, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.play-mark svg { width: 14px; height: 14px; }
+
 .pcard-body { min-width: 0; display: flex; flex-direction: column; }
 
 .meta-row {
@@ -925,7 +951,7 @@ body::after {
   background: var(--bg-card);
   border-bottom: 1px solid var(--line);
 }
-.modal-hero img, .modal-hero iframe {
+.modal-hero img, .modal-hero iframe, .modal-hero video {
   width: 100%; height: 100%;
   object-fit: cover;
   border: 0;
@@ -1048,6 +1074,7 @@ body::after {
 
 @media (max-width: 900px) {
   :root { --topbar-h: 56px; }
+  main { overflow-x: clip; } /* the glow behind the intro must not widen the page */
 
   .topbar {
     display: flex;
@@ -1141,3 +1168,6 @@ body::after {
 }
 
 .modal-hero-caption { margin: 0.6rem clamp(1.5rem, 4vw, 2.5rem) 0; font-size: 0.78rem; color: var(--text-dim); }
+.modal-hero-watch a { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+.modal-hero-watch a:hover { text-decoration: underline; }
+.modal-hero-watch svg { width: 18px; height: 18px; }
