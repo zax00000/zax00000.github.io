@@ -42,7 +42,7 @@ const SITE = {
 // skills
 const SKILLS = [
   { group: "Programming",     items: ["C#", "C++", "Unreal Blueprints"] },
-  { group: "Engines & Tools", items: ["Unity", "Unreal Engine 5", "Git", "Perforce", "Diversion"] },
+  { group: "Engines & Tools", items: ["Unity", "Unreal Engine 5", "Git", "Perforce", "Diversion", "Tracy Profiler"] },
   { group: "Enemy AI",        items: ["Behaviour trees", "NavMesh navigation", "Boss attack patterns", "Traps & environmental hazards"] },
   { group: "Multiplayer",     items: ["Steam sessions & friend invites", "Lobby & ready-up", "Replication & server events", "Voice chat (VOIP)", "Text chat"] },
 ];
