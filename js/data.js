@@ -382,6 +382,49 @@ const PROJECTS = [
   },
 
   {
+    id: "lost-shrine",
+    featured: false,
+    group: "specialization",
+    title: "Lost Shrine",
+    subtitle: "A small third-person adventure: pull levers, climb ledges and find three relics to open the way out.",
+    context: "Futuregames, Specialization, week 8",
+    year: "2026",
+    duration: "1 week",
+    team: "Solo",
+    role: "Gameplay programmer",
+    engine: "Unreal Engine 5.9 (C++)",
+    summary:
+      "The hero explores an old shrine: a courtyard, a long corridor, a lever room, a gallery " +
+      "with a jump between two platforms, and a hall. Levers open the doors on the way, and the " +
+      "exit gate only opens once all three relics are found.",
+    contributions: [
+      "Climbing: walking into a wall with an orange edge takes the hero up the wall and over " +
+        "the edge in one smooth move. It works in the middle of a jump too.",
+      "Levers: the hero walks up to the right spot, turns to the lever and only then pulls it, " +
+        "and the door it belongs to slides into the floor.",
+      "A camera that follows behind the hero with a slight delay, turns with the mouse and " +
+        "moves closer when a wall gets in the way.",
+      "Fixed cameras: in the corridor and at the exit the view glides over to a camera that " +
+        "stays in one place and keeps turning to look at the hero.",
+      "When the view switches to another camera, the keys being held keep their direction until " +
+        "they are let go, so the hero never suddenly turns back.",
+      "Everything the player needs is on screen: the controls, the relic count, a hint at each " +
+        "lever, a message when the gate opens and a win screen.",
+    ],
+    tech: ["Unreal Engine 5", "C++", "Third-person", "Camera system", "Climbing", "UMG"],
+    thumb: "assets/games/lost-shrine/thumb.jpg",
+    clip: "assets/games/lost-shrine/clip.mp4",
+    clipCaption: "The whole game from the courtyard to the exit, with the long walks sped up or left out: the first lever, the jump in the gallery, the climb to the last relic and the gate that opens after it.",
+    shots: [
+      { src: "assets/games/lost-shrine/01.jpg", caption: "Climbing: walking into the wall under the orange edge is enough. The third relic is waiting on top." },
+      { src: "assets/games/lost-shrine/02.jpg", caption: "A hint shows up at the lever; pulling it opens the door to the gallery." },
+      { src: "assets/games/lost-shrine/03.jpg", caption: "In the gallery: a jump from the balcony to the next platform, where the second relic and another lever are." },
+      { src: "assets/games/lost-shrine/04.jpg", caption: "The corridor seen from its fixed camera, which keeps turning to look at the hero." },
+      { src: "assets/games/lost-shrine/05.jpg", caption: "The end: all three relics are found, the gate is open and the hero has reached the glowing plate behind it." },
+    ],
+    links: [{ label: "Code", url: "https://github.com/zax00000/specialization-projects/tree/main/LostShrine", kind: "github" }],
+  },
+  {
     id: "island-shaper",
     featured: false,
     group: "specialization",
@@ -1002,7 +1045,7 @@ const PROJECTS = [
 
 // groups of the course projects
 const COURSE_GROUPS = [
-  { id: "specialization", title: "Specialization",      note: "Seven one-week solo projects in Unreal Engine 5 and C++." },
+  { id: "specialization", title: "Specialization",      note: "Eight one-week solo projects in Unreal Engine 5 and C++." },
   { id: "unreal",         title: "Unreal Engine & C++", note: "Solo course assignments in Unreal Engine 5 (C++ and Blueprints), plus a C++/OpenGL engine." },
   { id: "unity",          title: "Unity & C#",           note: "Solo course assignments in Unity 6 and C#." },
 ];
